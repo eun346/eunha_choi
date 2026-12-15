@@ -1,0 +1,141 @@
+{
+ "_note": "Pose candidates v6 (not selected yet). Build: python tools/pose_hand.py assets/models/generic-hand-left.glb assets/models/hand-v6<key>.glb 1 tools/hand-pose-v6.json <key>. Preview: index.html?hand=<key>. 'screen' = index direction on screen (alpha above horizontal, beta into the screen), rho = roll about the index (0: back of the hand faces the camera; + toward screen-up, - toward screen-down), camera yaw/pitch.",
+ "a": {
+  "note": "3/4 view (rho -42), your start curl",
+  "screen": {
+   "alpha": 32,
+   "beta": 0,
+   "rho": -42,
+   "yaw": 8,
+   "pitch": 26
+  },
+  "pose": {
+   "f_az": 30.53,
+   "f_el": -20.37,
+   "roll": 40.32,
+   "index_mcp": 5.0,
+   "index_pip": 4.0,
+   "index_dip": 2.0,
+   "index_splay": 6.0,
+   "middle_meta": 0.0,
+   "ring_meta": 4.0,
+   "pinky_meta": 8.0,
+   "middle_splay": 5.65,
+   "ring_splay": 8.06,
+   "pinky_splay": 10.95,
+   "thumb_cmc": 22.0,
+   "thumb_mcp": 12.0,
+   "thumb_ip": 10.0,
+   "thumb_splay": 6.0,
+   "thumb_twist": -25.0,
+   "middle_mcp": 55.0,
+   "middle_pip": 85.0,
+   "middle_dip": 55.0,
+   "ring_mcp": 65.0,
+   "ring_pip": 90.0,
+   "ring_dip": 60.0,
+   "pinky_mcp": 70.0,
+   "pinky_pip": 90.0,
+   "pinky_dip": 55.0
+  },
+  "view": {
+   "yaw": 8.0,
+   "pitch": 26.0,
+   "fill": 0.9513,
+   "shiftX": 0.099,
+   "shiftY": 0.1789
+  }
+ },
+ "b": {
+  "note": "more side-on (rho -50), tighter curl",
+  "screen": {
+   "alpha": 32,
+   "beta": 0,
+   "rho": -50,
+   "yaw": 8,
+   "pitch": 26
+  },
+  "pose": {
+   "f_az": 30.53,
+   "f_el": -20.37,
+   "roll": 48.32,
+   "index_mcp": 5.0,
+   "index_pip": 4.0,
+   "index_dip": 2.0,
+   "index_splay": 6.0,
+   "middle_meta": 0.0,
+   "ring_meta": 4.0,
+   "pinky_meta": 8.0,
+   "middle_splay": 5.61,
+   "ring_splay": 7.46,
+   "pinky_splay": 10.24,
+   "thumb_cmc": 20.0,
+   "thumb_mcp": 12.0,
+   "thumb_ip": 10.0,
+   "thumb_splay": 5.0,
+   "thumb_twist": -25.0,
+   "middle_mcp": 65.0,
+   "middle_pip": 95.0,
+   "middle_dip": 62.0,
+   "ring_mcp": 72.0,
+   "ring_pip": 100.0,
+   "ring_dip": 66.0,
+   "pinky_mcp": 78.0,
+   "pinky_pip": 100.0,
+   "pinky_dip": 65.0
+  },
+  "view": {
+   "yaw": 8.0,
+   "pitch": 26.0,
+   "fill": 0.9466,
+   "shiftX": 0.0982,
+   "shiftY": 0.1787
+  }
+ },
+ "c": {
+  "note": "most side-on (rho -58), lighter curl, higher camera",
+  "screen": {
+   "alpha": 34,
+   "beta": 0,
+   "rho": -58,
+   "yaw": 8,
+   "pitch": 30
+  },
+  "pose": {
+   "f_az": 31.77,
+   "f_el": -23.09,
+   "roll": 53.12,
+   "index_mcp": 5.0,
+   "index_pip": 4.0,
+   "index_dip": 2.0,
+   "index_splay": 6.0,
+   "middle_meta": 0.0,
+   "ring_meta": 4.0,
+   "pinky_meta": 8.0,
+   "middle_splay": 5.28,
+   "ring_splay": 7.34,
+   "pinky_splay": 9.59,
+   "thumb_cmc": 28.0,
+   "thumb_mcp": 12.0,
+   "thumb_ip": 10.0,
+   "thumb_splay": 10.0,
+   "thumb_twist": -25.0,
+   "middle_mcp": 48.0,
+   "middle_pip": 88.0,
+   "middle_dip": 58.0,
+   "ring_mcp": 56.0,
+   "ring_pip": 92.0,
+   "ring_dip": 60.0,
+   "pinky_mcp": 62.0,
+   "pinky_pip": 92.0,
+   "pinky_dip": 58.0
+  },
+  "view": {
+   "yaw": 8.0,
+   "pitch": 30.0,
+   "fill": 0.9348,
+   "shiftX": 0.0983,
+   "shiftY": 0.1914
+  }
+ }
+}

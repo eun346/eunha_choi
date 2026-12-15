@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>og-v4 (1200×630) — open at 1200×630 and capture</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
+<link rel="stylesheet" href="../assets/v4.css" />
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  .og {
+    width: 1200px; height: 630px; padding: 64px 72px; position: relative;
+    background-color: var(--bg);
+    background-image: linear-gradient(to right, rgba(38,43,51,.55) 1px, transparent 1px), linear-gradient(to bottom, rgba(38,43,51,.55) 1px, transparent 1px);
+    background-size: 48px 48px; display: grid; grid-template-columns: 1fr 360px; gap: 56px; align-items: center;
+  }
+  .og h1 { font-size: 112px; margin: 22px 0 30px; }
+  .og .lede { font-size: 30px; font-weight: 500; line-height: 1.25; margin-top: 34px; }
+  .og .vp { --fill: var(--panel-2); aspect-ratio: 4/3; clip-path: var(--chamfer); background: var(--panel-2); position: relative; }
+  .og .vp .vp-cross-x, .og .vp .vp-cross-y { opacity: 1; }
+  .og .vp .vp-cross-x { top: 42%; } .og .vp .vp-cross-y { left: 58%; }
+  .og .brand { position: absolute; left: 72px; bottom: 44px; }
+  .og .url { position: absolute; right: 72px; bottom: 50px; }
+</style>
+</head>
+<body>
+  <div class="og">
+    <div>
+      <p class="label dot">ME × CS · Stony Brook</p>
+      <h1 class="display">Eunha<br />Choi</h1>
+      <div class="dim" style="max-width:460px"><span class="label">Mechanical</span><span class="label">Software</span></div>
+      <p class="lede">I build where hardware<br />meets software.</p>
+    </div>
+    <div>
+      <div class="vp">
+        <img src="../assets/hero-hologram.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" />
+        <span class="vp-cross-x" aria-hidden="true"></span><span class="vp-cross-y" aria-hidden="true"></span>
+        <svg class="vp-axes" viewBox="0 0 44 44" aria-hidden="true"><line x1="12" y1="32" x2="40" y2="32" stroke="#E5533F" stroke-width="1.5"/><line x1="12" y1="32" x2="12" y2="4" stroke="#4FC26E" stroke-width="1.5"/><line x1="12" y1="32" x2="2" y2="42" stroke="#5B8CF0" stroke-width="1.5"/></svg>
+      </div>
+      <p class="label" style="margin-top:14px"><span class="accent">Robotics</span> · Vision · Mechanical · XR</p>
+    </div>
+    <span class="brand"><span class="brand-mark chamfer">EC</span></span>
+    <p class="label url">eun346.github.io/eunha_choi</p>
+  </div>
+</body>
+</html>

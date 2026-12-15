@@ -1,0 +1,39 @@
+{
+ "_note": "Hero hand pose fitted to the reference with 2D keypoints at 1440x900 (tools/fit_hand.py). Angles in degrees. 'view' is mirrored in assets/hero-scene.js (VIEW).",
+ "pose": {
+  "f_az": 49.72,
+  "f_el": -24.67,
+  "roll": -34.07,
+  "index_mcp": 4.34,
+  "index_pip": 9.37,
+  "index_dip": 4.08,
+  "index_splay": 7.41,
+  "middle_mcp": 16.46,
+  "middle_pip": 63.37,
+  "middle_dip": 89.98,
+  "middle_splay": -12.49,
+  "ring_mcp": 25.55,
+  "ring_pip": 45.47,
+  "ring_dip": 90.0,
+  "ring_splay": -12.48,
+  "pinky_mcp": 22.62,
+  "pinky_pip": 58.37,
+  "pinky_dip": 90.0,
+  "pinky_splay": -15.0,
+  "middle_meta": 8.0,
+  "ring_meta": 2.14,
+  "pinky_meta": -3.0,
+  "thumb_cmc": 22.28,
+  "thumb_mcp": -1.28,
+  "thumb_ip": -0.09,
+  "thumb_splay": 4.36,
+  "thumb_twist": -80.41
+ },
+ "view": {
+  "yaw": 7.4,
+  "pitch": 15.52,
+  "fill": 0.9234,
+  "shiftX": 0.1309,
+  "shiftY": 0.1718
+ }
+}

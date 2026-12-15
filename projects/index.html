@@ -1,87 +1,114 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <script>try{document.documentElement.dataset.theme=localStorage.getItem("eunha-theme")==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f5f5f2" />
-    <meta
-      name="description"
-      content="Robotics, WebAR, and computer vision projects by Eunha Choi, a mechanical engineering student minoring in computer science."
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>(function(d){try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("motion");window.__ecMotionFallback=setTimeout(function(){d.classList.remove("motion","intro")},3000)}}catch(e){}})(document.documentElement)</script>
+    <title>Work — Eunha Choi</title>
+    <meta name="description" content="Projects by Eunha Choi across robotics, computer vision and mechanical design: UGV LiDAR–Inertial SLAM, CourtVision, a Fusion 360 gearbox and FaceOnOff." />
+    <link rel="canonical" href="https://eun346.github.io/eunha_choi/projects/" />
+    <meta name="theme-color" content="#0c0e11" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Eunha Choi" />
     <meta property="og:title" content="Work — Eunha Choi" />
-    <meta
-      property="og:description"
-      content="Student projects across VR/XR, LiDAR mapping, computer vision, robotics, and interactive 3D systems."
-    />
-    <meta property="og:image" content="../og-blue.png" />
+    <meta property="og:description" content="Projects by Eunha Choi across robotics, computer vision and mechanical design: UGV LiDAR–Inertial SLAM, CourtVision, a Fusion 360 gearbox and FaceOnOff." />
+    <meta property="og:url" content="https://eun346.github.io/eunha_choi/projects/" />
+    <meta property="og:image" content="https://eun346.github.io/eunha_choi/assets/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:alt" content="Eunha Choi — Mechanical Engineering × Computer Science: a wireframe hand touching a cube." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Work — Eunha Choi" />
-    <meta
-      name="twitter:description"
-      content="Student projects across VR/XR, LiDAR mapping, computer vision, robotics, and interactive 3D systems."
-    />
-    <meta name="twitter:image" content="../og-blue.png" />
-    <title>Work — Eunha Choi</title>
-    <link rel="stylesheet" href="../styles.css?v=20261115-projects" />
-    <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=20261004-gear-fix" />
+    <meta name="twitter:description" content="Projects by Eunha Choi across robotics, computer vision and mechanical design: UGV LiDAR–Inertial SLAM, CourtVision, a Fusion 360 gearbox and FaceOnOff." />
+    <meta name="twitter:image" content="https://eun346.github.io/eunha_choi/assets/og-image.jpg" />
+    <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="../assets/icons/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="../assets/v4.css?v=4" />
+    <script type="module" src="../assets/v4.js?v=5"></script>
   </head>
-  <body class="work-page">
+  <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <header class="site-header">
-      <a class="brand" href="../" aria-label="Eunha Choi, home">
-        <span class="brand-mark">EC</span>
-        <span class="brand-copy"
-          ><strong>Eunha Choi</strong><small>Mechanical Engineering · CS Minor</small></span
-        >
-      </a>
-      <button
-        class="menu-toggle"
-        type="button"
-        data-menu-toggle
-        aria-expanded="false"
-        aria-label="Open navigation"
-      >
-        <span></span><span></span>
-      </button>
-      <nav class="nav-links" data-site-nav aria-label="Primary navigation">
-        <a href="../" data-nav="home">Home</a>
-        <a href="../projects/" data-nav="work">Work</a>
-        <a href="../archive/" data-nav="notes">Note</a>
-        <a href="../#contact" data-nav="contact">Contact</a>
-      </nav>
-    </header>
-
-    <main class="page-shell" id="main-content">
-      <section class="page-hero work-hero" aria-labelledby="work-title">
-        <div class="reveal">
-          <p class="eyebrow">Selected projects / Engineering + computing</p>
-          <h1 id="work-title">Projects across <em>mechanics, code, and interaction.</em></h1>
-        </div>
-        <p class="page-intro reveal">
-          A selection of projects connecting mechanical engineering with computer science: LiDAR
-          mapping, basketball video analysis, interactive face pixelation, and browser-based AR.
-          Explore the implementation notes, available results, and source material for each project.
-        </p>
-      </section>
-
-      <div class="work-index reveal" aria-hidden="true">
-        <span>PREVIEW</span><span>PROJECT</span><span>OVERVIEW / EXPLORE</span>
+    <header class="site-nav">
+      <div class="wrap">
+        <a class="brand" href="../" aria-label="Eunha Choi, home"><span class="brand-mark chamfer" aria-hidden="true">EC</span><span class="brand-name">Eunha Choi</span></a>
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="../projects/" aria-current="page">Work</a></li>
+            <li><a href="../#about">About</a></li>
+            <li><a href="../#experience">Experience</a></li>
+            <li><a href="../archive/">Notes</a></li>
+            <li><a class="btn btn-light" href="../#contact">Contact</a></li>
+          </ul>
+        </nav>
       </div>
-      <section
-        class="project-showcase-grid"
-        data-project-grid
-        aria-label="Selected projects"
-      ></section>
+    </header>
+    <main id="main-content" class="wrap">
+      <div class="page-head">
+        <div>
+          <p class="label dot" data-work-status aria-live="polite">4 projects</p>
+          <h1 class="display">Work</h1>
+        </div>
+        <div class="tabs" role="group" aria-label="Filter projects by field">
+          <button class="chip" type="button" data-field-filter="" aria-pressed="true">All</button>
+          <button class="chip f-robotics" type="button" data-field-filter="robotics" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>Robotics</button>
+          <button class="chip f-mechanical" type="button" data-field-filter="mechanical" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>Mechanical</button>
+          <button class="chip f-vision" type="button" data-field-filter="vision" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>Vision</button>
+        </div>
+      </div>
+      <div class="work-grid">
+          <a class="pcard chamfer" href="../projects/1UGV-Lidar-SLAM/" data-field="robotics">
+              <div class="pmedia" data-n="01"><img src="../projects/1UGV-Lidar-SLAM/preview.webp" alt="" loading="lazy" width="800" height="500" data-thumb /></div>
+              <div class="pbody">
+                <div>
+                  <p class="label"><span class="swatch" aria-hidden="true"></span>01 · Robotics · MEIC Lab</p>
+                  <h2 class="display">UGV LiDAR–Inertial SLAM</h2>
+                  <p class="sub">LiDAR mapping on a ground robot</p>
+                </div>
+                <span class="arrow" aria-hidden="true">→</span>
+              </div>
+            </a>
+          <a class="pcard chamfer" href="../projects/2CourtVision/" data-field="vision">
+              <div class="pmedia" data-n="02"><img src="../projects/2CourtVision/preview.webp" alt="" loading="lazy" width="800" height="500" data-thumb /></div>
+              <div class="pbody">
+                <div>
+                  <p class="label"><span class="swatch" aria-hidden="true"></span>02 · Vision</p>
+                  <h2 class="display">CourtVision</h2>
+                  <p class="sub">Basketball video analysis</p>
+                </div>
+                <span class="arrow" aria-hidden="true">→</span>
+              </div>
+            </a>
+          <a class="pcard chamfer" href="../projects/4gearbox/" data-field="mechanical">
+              <div class="pmedia" data-n="03"><img src="../projects/4gearbox/gearbox-preview.webp" alt="" loading="lazy" width="800" height="500" data-thumb /></div>
+              <div class="pbody">
+                <div>
+                  <p class="label"><span class="swatch" aria-hidden="true"></span>03 · Mechanical · MEC 203</p>
+                  <h2 class="display">Gearbox</h2>
+                  <p class="sub">Gear train design &amp; CAD</p>
+                </div>
+                <span class="arrow" aria-hidden="true">→</span>
+              </div>
+            </a>
+          <a class="pcard chamfer" href="../projects/3faceOnOff/" data-field="vision">
+              <div class="pmedia no-thumb" data-n="04"><span class="pmedia-alt" aria-hidden="true"><span class="pmedia-num">04</span></span></div>
+              <div class="pbody">
+                <div>
+                  <p class="label"><span class="swatch" aria-hidden="true"></span>04 · Vision</p>
+                  <h2 class="display">FaceOnOff</h2>
+                  <p class="sub">Interactive face pixelation</p>
+                </div>
+                <span class="arrow" aria-hidden="true">→</span>
+              </div>
+            </a>
+      </div>
     </main>
-
-    <footer class="site-footer">
-      <p>© 2026 Eunha Choi</p>
-      <p>Selected projects and prototypes</p>
-      <a href="../">Back Home</a>
+    <footer class="site-foot">
+      <div class="wrap"><p class="label">© 2026 Eunha Choi</p><p class="label">EC-001 · Rev D</p></div>
     </footer>
-    <script type="module" src="../site.js?v=20261115-projects"></script>
-    <script type="module" src="../cursor.js"></script>
   </body>
 </html>

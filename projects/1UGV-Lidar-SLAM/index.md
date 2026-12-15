@@ -21,6 +21,8 @@ primaryTags: [LiDAR, R3LIVE, ICP]
 
 This mapping study explores whether repeated LiDAR–inertial maps captured by an unmanned ground vehicle can reveal structural changes in an environment. The technical poster presents a workflow for revisiting an environment, comparing its point clouds, and highlighting geometric differences for structural monitoring.
 
+![System overview: data collection with an Ouster OS0-32 on a UGV, 3D mapping, pre-processing, geometric differences, and the final point cloud](./fig-system-overview.webp "System overview from the technical poster: data collection → 3D mapping → pre-processing → geometric differences → final point cloud.")
+
 # My Contribution
 
 I independently conducted the entire project, taking responsibility for the documented workflow: repeated scan collection, R3LIVE-based mapping, point-cloud preparation, ICP alignment, change visualization, and the technical poster. I used existing algorithms, including R3LIVE and ICP, rather than developing those algorithms.
@@ -40,6 +42,8 @@ The poster documents the following system components. The descriptions below ref
 2. **Build and prepare maps.** The poster describes R3LIVE-based reconstruction, conversion from `.pcd` to `.ply`, voxel downsampling, and noise filtering.
 3. **Align the point clouds.** Point-to-point ICP registers the maps into a common coordinate system.
 4. **Identify differences.** Cloud-to-cloud distances and a Median Absolute Deviation threshold isolate geometric discrepancies, displayed in red against the compared maps.
+
+![Gray source map and blue compared map of a corridor, with detected changes shown as red points](./fig-change-detection.webp "Adaptive geometric change detection: source map (gray) and compared map (blue), with detected differences in red.")
 
 # Results and Demonstration
 

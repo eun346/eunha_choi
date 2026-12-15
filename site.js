@@ -203,6 +203,67 @@ const projectRoot = new URL('./projects/', import.meta.url);
 const projectHref = project => new URL(`project.html?slug=${encodeURIComponent(project.slug)}`, projectRoot).href;
 const projectAsset = (project, path) => new URL(path, new URL(`${project.slug}/`, projectRoot)).href;
 
+// Presentation metadata comes from the existing project notes; no new results are claimed.
+const projectPresentation = {
+  '1UGV-Lidar-SLAM': { team: 'Individual', role: 'Scan collection, mapping, alignment and change visualization', media: 'UGV 매핑 및 변화 검출 데모 영상', approach: '반복 스캔 수집 및 포인트클라우드 정합 과정', results: '변화 검출 결과 비교 화면' },
+  '2CourtVision': { team: 'Collaborative', role: 'Jersey-number detection and player identification', media: '등번호 인식 및 선수 추적 데모 영상', approach: '입력 프레임과 선수 ID 연결 결과', results: '등번호 인식 결과 및 테스트 조건' },
+  '3faceOnOff': { team: '', role: 'Selective pixelation, recording and user interface', media: '얼굴 선택 · 모자이크 조절 · 녹화 화면', approach: '얼굴 선택 전후 모자이크 화면', results: '녹화 결과 및 동작 예시' },
+  '4gearbox': { team: 'Individual', role: 'CAD modeling, assembly, technical drawing and motion study', media: '기어박스 모션 영상', approach: '기어 및 축 정렬 과정', results: '조립 도면 및 모션 스터디 영상' },
+};
+
+function createMediaPlaceholder(caption) {
+  const box = document.createElement('div');
+  box.className = 'media-placeholder';
+  const label = document.createElement('p');
+  label.lang = 'ko';
+  label.textContent = caption;
+  const note = document.createElement('small');
+  note.lang = 'ko';
+  note.textContent = '추후 삽입 예정';
+  box.append(label, note);
+  return box;
+}
+
+function renderHomeProjects() {
+  const grid = document.querySelector('[data-home-projects]');
+  if (!grid) return;
+  document.querySelector('[data-research-placeholder]')?.replaceChildren(
+    createMediaPlaceholder('공개 가능한 햅틱 장치 사진 또는 VR 데모'),
+  );
+  grid.replaceChildren(...projects.slice(0, 2).map(project => {
+    const card = document.createElement('article');
+    card.className = 'home-project-card reveal';
+    const title = document.createElement('h3');
+    const link = document.createElement('a');
+    link.href = projectHref(project);
+    link.textContent = project.title;
+    title.append(link);
+    const description = document.createElement('p');
+    description.textContent = project.description;
+    card.append(createProjectVisual(project), title, description);
+    return card;
+  }));
+}
+
+function setupProjectContents(article, body, project) {
+  const nav = article.querySelector('[data-project-contents]');
+  const headings = [...body.children].filter(node => /^H[23]$/.test(node.tagName));
+  nav.replaceChildren(...headings.map((heading, index) => {
+    heading.id = `project-section-${index + 1}`;
+    const link = document.createElement('a');
+    link.href = `#${heading.id}`;
+    link.textContent = heading.textContent;
+    return link;
+  }));
+  const presentation = projectPresentation[project.slug];
+  for (const heading of headings) {
+    const name = heading.textContent.toLowerCase();
+    const caption = name.includes('implementation') ? presentation?.approach
+      : name.includes('results') || name.includes('source and demonstration') ? presentation?.results : null;
+    if (caption) heading.after(createMediaPlaceholder(caption));
+  }
+}
+
 function createProjectVisual(project, eager = false) {
   const visual = document.createElement(project.image ? 'button' : 'div');
   visual.className = `project-visual ${project.accent}`;
@@ -221,10 +282,8 @@ function createProjectVisual(project, eager = false) {
     visual.append(image, hint);
     visual.addEventListener('click', () => openImageLightbox(projectAsset(project, project.image), project.title));
   } else {
-    visual.setAttribute('aria-hidden', 'true');
-    const label = document.createElement('span');
-    label.textContent = project.category.split('/')[0].trim();
-    visual.append(label);
+    visual.classList.add('has-placeholder');
+    visual.append(createMediaPlaceholder(projectPresentation[project.slug]?.media || '프로젝트 이미지'));
   }
   return visual;
 }
@@ -306,12 +365,24 @@ async function setupProjectPage() {
   article.querySelector('[data-project-category]').textContent = project.category;
   article.querySelector('[data-project-summary]').textContent = project.description;
   article.querySelector('[data-project-tags]').replaceChildren(...(project.primaryTags || project.tags).map(createTag));
+  const presentation = projectPresentation[project.slug];
+  const metadata = article.querySelector('[data-project-metadata]');
+  for (const [label, value] of [['Context', project.category], ['Team', presentation?.team], ['My role', presentation?.role]]) {
+    if (!value) continue;
+    const item = document.createElement('div');
+    const term = document.createElement('dt');
+    term.textContent = label;
+    const definition = document.createElement('dd');
+    definition.textContent = value;
+    item.append(term, definition);
+    metadata.append(item);
+  }
   const media = article.querySelector('[data-project-media]');
   if (project.image) {
     const caption = document.createElement('figcaption');
     caption.textContent = project.imageAlt || `${project.title} project poster`;
     media.replaceChildren(createProjectVisual(project, true), caption);
-  } else media.remove();
+  } else media.replaceChildren(createMediaPlaceholder(presentation?.media || '프로젝트 대표 이미지 또는 영상'));
   appendProjectLinks(article.querySelector('[data-project-links]'), project);
   const topics = article.querySelector('[data-project-topics]');
   topics.replaceChildren(...project.tags.map(createTag));
@@ -321,6 +392,7 @@ async function setupProjectPage() {
     const { markdown } = parseFrontMatter(await response.text());
     // The page already owns the h1; existing Markdown rendering maps # sections to h2.
     body.innerHTML = renderMarkdown(markdown.replace(/^\s*# [^\n]+\n/, ''));
+    setupProjectContents(article, body, project);
     body.querySelectorAll('img[src^="./"], a[href^="./"]').forEach(element => {
       const attribute = element.tagName === 'IMG' ? 'src' : 'href';
       element.setAttribute(attribute, projectAsset(project, element.getAttribute(attribute)));
@@ -829,6 +901,7 @@ setupMobileNavigation();
 setupContactLinks();
 renderTechnologies();
 renderProjects();
+renderHomeProjects();
 setupProjectPage();
 setupArchivePage();
 setupArchivePostPage();

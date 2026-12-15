@@ -351,8 +351,9 @@
 }
 
 @media (max-width: 767px) {
-  :root .home-page .nav-links { background: var(--home-menu-glass); border-color: var(--line); }
-  .home-page .hero { padding: 110px 24px 64px; justify-content: flex-start; }
+  :root .home-page .site-header { background: var(--home-menu-glass); }
+  :root .home-page .nav-links { background: transparent; }
+  .home-page .hero { padding: 144px 24px 64px; justify-content: flex-start; }
   .hero-composition { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .hero-content > .eyebrow { margin-bottom: 18px; }
   .hero-row-name { font-size: clamp(56px, 15vw, 100px); }
@@ -565,9 +566,13 @@
 
   .home-page .coursework-tooltip {
     left: 0;
-    max-width: min(230px, 75vw);
+    max-width: min(230px, 100%);
     transform: translateY(6px);
   }
+
+  /* Anchor descriptions to the tag group so rightmost tags cannot overflow. */
+  .home-page .coursework-tags { position: relative; }
+  .home-page .coursework-tag { position: static; }
 
   .home-page .coursework-tag:hover .coursework-tooltip,
   .home-page .coursework-tag:focus .coursework-tooltip {

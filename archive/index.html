@@ -1,106 +1,71 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <script>try{document.documentElement.dataset.theme=localStorage.getItem("eunha-theme")==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f5f5f2" />
-    <meta
-      name="description"
-      content="Learning logs, build notes, and small experiments by Eunha Choi across XR, robotics, Unity, ROS 2, C#, and 3D tools."
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>(function(d){try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("motion");window.__ecMotionFallback=setTimeout(function(){d.classList.remove("motion","intro")},3000)}}catch(e){}})(document.documentElement)</script>
+    <title>Notes — Eunha Choi</title>
+    <meta name="description" content="Lab log by Eunha Choi: study notes, experiments, learning logs and build logs across Unity, ROS 2, XR and 3D tools." />
+    <link rel="canonical" href="https://eun346.github.io/eunha_choi/archive/" />
+    <meta name="theme-color" content="#0c0e11" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Note — Eunha Choi" />
-    <meta
-      property="og:description"
-      content="Learning logs, technical experiments, and small builds across Unity, ROS 2, VR/XR, C#, and 3D design."
-    />
-    <meta property="og:image" content="../og-blue.png" />
+    <meta property="og:site_name" content="Eunha Choi" />
+    <meta property="og:title" content="Notes — Eunha Choi" />
+    <meta property="og:description" content="Lab log by Eunha Choi: study notes, experiments, learning logs and build logs across Unity, ROS 2, XR and 3D tools." />
+    <meta property="og:url" content="https://eun346.github.io/eunha_choi/archive/" />
+    <meta property="og:image" content="https://eun346.github.io/eunha_choi/assets/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:alt" content="Eunha Choi — Mechanical Engineering × Computer Science: a wireframe hand touching a cube." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Note — Eunha Choi" />
-    <meta
-      name="twitter:description"
-      content="Learning logs, technical experiments, and small builds across Unity, ROS 2, VR/XR, C#, and 3D design."
-    />
-    <meta name="twitter:image" content="../og-blue.png" />
-    <title>Note — Eunha Choi</title>
-    <link rel="stylesheet" href="../styles.css?v=20261004-light-dark" />
-    <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=20261004-gear-fix" />
+    <meta name="twitter:title" content="Notes — Eunha Choi" />
+    <meta name="twitter:description" content="Lab log by Eunha Choi: study notes, experiments, learning logs and build logs across Unity, ROS 2, XR and 3D tools." />
+    <meta name="twitter:image" content="https://eun346.github.io/eunha_choi/assets/og-image.jpg" />
+    <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="../assets/icons/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="../assets/v4.css?v=4" />
+    <script type="module" src="../assets/v4.js?v=5"></script>
   </head>
-  <body class="archive-page">
+  <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <header class="site-header">
-      <a class="brand" href="../" aria-label="Eunha Choi, home">
-        <span class="brand-mark">EC</span
-        ><span class="brand-copy"
-          ><strong>Eunha Choi</strong><small>Mechanical Engineering · CS Minor</small></span
-        >
-      </a>
-      <button
-        class="menu-toggle"
-        type="button"
-        data-menu-toggle
-        aria-expanded="false"
-        aria-label="Open navigation"
-      >
-        <span></span><span></span>
-      </button>
-      <nav class="nav-links" data-site-nav aria-label="Primary navigation">
-        <a href="../" data-nav="home">Home</a><a href="../projects/" data-nav="work">Work</a
-        ><a href="./" data-nav="notes">Note</a><a href="../#contact" data-nav="contact">Contact</a>
-      </nav>
+    <header class="site-nav">
+      <div class="wrap">
+        <a class="brand" href="../" aria-label="Eunha Choi, home"><span class="brand-mark chamfer" aria-hidden="true">EC</span><span class="brand-name">Eunha Choi</span></a>
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="../projects/">Work</a></li>
+            <li><a href="../#about">About</a></li>
+            <li><a href="../#experience">Experience</a></li>
+            <li><a href="../archive/" aria-current="page">Notes</a></li>
+            <li><a class="btn btn-light" href="../#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
     </header>
-
-    <main class="page-shell archive-shell" id="main-content">
-      <section class="page-hero archive-hero" aria-labelledby="archive-title">
-        <div class="reveal">
-          <p class="eyebrow">Study notes / small builds / experiments</p>
-          <h1 id="archive-title">Notes from the <em>workbench.</em></h1>
-        </div>
-        <p class="page-intro reveal">
-          This is where I keep setup notes, small prototypes, class exercises, and the bugs that
-          taught me something. They document work in progress—not polished portfolio projects.
-        </p>
-      </section>
-
-      <section class="archive-controls reveal" aria-label="Archive filters">
-        <label class="search-field"
-          ><span>Search notes</span
-          ><input
-            type="search"
-            data-archive-search
-            placeholder="Search Unity, ROS 2, C#, Blender…"
-            autocomplete="off"
-        /></label>
-        <div class="archive-filter-group">
-          <p>Category</p>
-          <div class="filter-row" data-category-filters></div>
-        </div>
-        <div class="archive-filter-group">
-          <p>Topic</p>
-          <div class="filter-row" data-tag-filters></div>
-        </div>
-        <button class="reset-button" type="button" data-reset-filters>Clear Filters</button>
-      </section>
-
-      <div class="archive-summary">
-        <p data-archive-count>All notes</p>
-        <span>Newest first</span>
+    <main id="main-content" class="wrap">
+      <header class="notes-head">
+        <p class="label dot" data-log-count>7 entries · Lab log</p>
+        <h1 class="display">Notes</h1>
+        <p class="intro">From the workbench, written while building.</p>
+      </header>
+      <div class="log-controls">
+        <label class="log-search"><span class="visually-hidden">Search notes</span>
+          <input type="search" data-log-search placeholder="Search — ROS 2, Unity, LiDAR…" autocomplete="off" />
+        </label>
+        <div class="tabs" data-log-chips role="group" aria-label="Filter notes by category"></div>
       </div>
-      <section class="archive-list" data-archive-list aria-label="Archive notes"></section>
-      <div class="empty-state" data-empty-state hidden>
-        <p class="eyebrow">No match</p>
-        <h2>No notes match those filters.</h2>
-        <p>Try another keyword or clear the filters.</p>
-      </div>
+      <p class="label log-status" data-log-status aria-live="polite"></p>
+      <ol class="log-list" data-log-list></ol>
+      <div class="log-more-row"><button class="log-more" type="button" data-log-more hidden>Load older entries <span aria-hidden="true">↓</span></button></div>
+      <noscript><p>The list needs JavaScript. Notes live in folders under /archive/.</p></noscript>
     </main>
-
-    <footer class="site-footer">
-      <p>© 2026 Eunha Choi</p>
-      <p>Small experiments, documented as I go.</p>
-      <a href="../">Back Home</a>
+    <footer class="site-foot">
+      <div class="wrap"><p class="label">© 2026 Eunha Choi</p><p class="label">EC-001 · Rev D</p></div>
     </footer>
-    <script type="module" src="../site.js?v=20261004-light-dark"></script>
-    <script type="module" src="../cursor.js"></script>
   </body>
 </html>

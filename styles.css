@@ -33,12 +33,13 @@ html,body {
   width:100%
 }
 html {
+  overflow-x:clip;
   scroll-padding-top:112px;
   scroll-behavior:auto
 }
 body {
-  min-width:320px;
-  overflow-x:hidden;
+  min-width:0;
+  overflow-x:clip;
   background:var(--bg);
   color:var(--text);
   font-family:var(--body);
@@ -1489,6 +1490,46 @@ body.lightbox-open {
   .archive-preview-card h2,.post-header h1 { overflow-wrap:anywhere; }
 }
 
+/* Keep navigation visible on first load, including before modules initialize. */
+@media(max-width:767px) {
+  html { scroll-padding-top:128px; }
+  .site-header {
+    height:auto;
+    min-height:112px;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 44px;
+    gap:4px 12px;
+    padding:12px 20px 8px;
+    background:var(--header-bg);
+  }
+  .site-header .brand { min-width:0; grid-column:1; grid-row:1; }
+  .site-header .header-controls { display:contents; }
+  .site-header .theme-toggle { grid-column:2; grid-row:1; }
+  .site-header .menu-toggle { display:none; }
+  .site-header .nav-links,
+  .site-header .nav-links.is-open {
+    position:static;
+    grid-column:1/-1;
+    display:flex;
+    flex-direction:row;
+    justify-content:space-between;
+    align-items:center;
+    gap:4px;
+    min-width:0;
+    padding:0;
+    border:0;
+    border-radius:0;
+    background:none;
+    backdrop-filter:none;
+    box-shadow:none;
+  }
+  .site-header .nav-links a { padding:8px; font-size:13px; }
+  .site-header .nav-links .is-active::after { left:50%; right:auto; bottom:4px; }
+  .page-shell { padding-top:144px; }
+  main, .section, .page-hero > *, .site-footer > * { min-width:0; }
+  .section, .page-hero, .site-footer { overflow-wrap:anywhere; }
+}
+
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after {
     animation-duration:.01ms!important;
@@ -1616,16 +1657,4 @@ body.lightbox-open {
 }
 @media(max-width:767px) {
   :root[data-theme="dark"] .nav-links { background:#141d30f5; border-color:var(--line); }
-}
-/* Native cursor is hidden only after successful initialization and a pointer move. */
-.dot-cursor { position:fixed; inset:0 auto auto 0; z-index:10000; pointer-events:none; opacity:0; color:var(--accent-bright); }
-.dot-cursor-dot,.dot-cursor-ring { position:absolute; left:0; top:0; border-radius:50%; transform:translate(-50%,-50%); }
-.dot-cursor-dot { width:4px; height:4px; background:currentColor; box-shadow:0 0 0 1px var(--bg); }
-.dot-cursor-ring { width:22px; height:22px; border:1px solid currentColor; opacity:.45; transition:width 170ms ease,height 170ms ease; }
-.dot-cursor.is-interactive .dot-cursor-ring { width:30px; height:30px; }
-@media (hover:hover) and (pointer:fine) {
-  html.dot-cursor-active,html.dot-cursor-active * { cursor:none !important; }
-  html.dot-cursor-active .dot-cursor { opacity:1; }
-}
-@media (prefers-reduced-motion:reduce) { .dot-cursor-ring { transition:none; }
 }

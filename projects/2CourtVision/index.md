@@ -48,6 +48,8 @@ It also reports inconsistent detection when moving to basketball footage outside
 
 The full poster shows four types of output: an annotated shot outcome, object/action detection boxes, jersey-number regions, and a two-dimensional made/missed-shot map. These are qualitative examples, not a measured accuracy claim.
 
+![Four result panels: annotated shot outcome, shot and object detection boxes, jersey-number detection, and a 2D made/missed shot map](./fig-results.webp "Results from the CSE 327 poster: annotated shot outcome, shot and object detection, jersey-number detection, and the 2D made/missed shot map.")
+
 The documented result is a multi-stage pipeline connecting detection, tracking, player association, and event visualization. The poster lists Eunha Choi and Vedant P. Vyas as authors. My contribution focused on jersey-number detection and player identification as described above.
 
 # Future Work

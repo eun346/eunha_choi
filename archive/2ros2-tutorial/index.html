@@ -1,69 +1,66 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <script>try{document.documentElement.dataset.theme=localStorage.getItem("eunha-theme")==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f5f5f2" />
-    <meta
-      name="description"
-      content="Study notes on ROS 2 communication, launch files, TF2, URDF, RViz, and robot workflows."
-    />
-    <title>ROS 2 Foundations: Nodes, Topics, and Robot Tools — Eunha Choi Archive</title>
-    <link rel="stylesheet" href="../../styles.css?v=20261004-light-dark" />
-    <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=20261004-gear-fix" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>(function(d){try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("motion");window.__ecMotionFallback=setTimeout(function(){d.classList.remove("motion","intro")},3000)}}catch(e){}})(document.documentElement)</script>
+    <title>ROS 2 Foundations: Nodes, Topics, and Robot Tools — Eunha Choi</title>
+    <meta name="description" content="Study notes on ROS 2 communication, launch files, TF2, URDF, RViz, and the debugging steps I used while moving toward robot workflows." />
+    <link rel="canonical" href="https://eun346.github.io/eunha_choi/archive/2ros2-tutorial/" />
+    <meta name="theme-color" content="#0c0e11" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Eunha Choi" />
+    <meta property="og:title" content="ROS 2 Foundations: Nodes, Topics, and Robot Tools — Eunha Choi" />
+    <meta property="og:description" content="Study notes on ROS 2 communication, launch files, TF2, URDF, RViz, and the debugging steps I used while moving toward robot workflows." />
+    <meta property="og:url" content="https://eun346.github.io/eunha_choi/archive/2ros2-tutorial/" />
+    <meta property="og:image" content="https://eun346.github.io/eunha_choi/assets/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:alt" content="Eunha Choi — Mechanical Engineering × Computer Science: a wireframe hand touching a cube." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ROS 2 Foundations: Nodes, Topics, and Robot Tools — Eunha Choi" />
+    <meta name="twitter:description" content="Study notes on ROS 2 communication, launch files, TF2, URDF, RViz, and the debugging steps I used while moving toward robot workflows." />
+    <meta name="twitter:image" content="https://eun346.github.io/eunha_choi/assets/og-image.jpg" />
+    <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="../../assets/icons/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="../../assets/v4.css?v=4" />
+    <script type="module" src="../../assets/v4.js?v=5"></script>
   </head>
-  <body class="post-page">
+  <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <header class="site-header">
-      <a class="brand" href="../../" aria-label="Eunha Choi, home"
-        ><span class="brand-mark">EC</span
-        ><span class="brand-copy"
-          ><strong>Eunha Choi</strong><small>Mechanical Engineering · CS Minor</small></span
-        ></a
-      >
-      <button
-        class="menu-toggle"
-        type="button"
-        data-menu-toggle
-        aria-expanded="false"
-        aria-label="Open navigation"
-      >
-        <span></span><span></span>
-      </button>
-      <nav class="nav-links" data-site-nav aria-label="Primary navigation">
-        <a href="../../" data-nav="home">Home</a><a href="../../projects/" data-nav="work">Work</a
-        ><a href="../" data-nav="notes">Note</a
-        ><a href="../../#contact" data-nav="contact">Contact</a>
-      </nav>
-    </header>
-    <main class="page-shell post-shell" id="main-content">
-      <article
-        class="post-layout"
-        data-post-page
-        data-post-slug="2ros2-tutorial"
-        data-post-markdown="./index.md"
-      >
-        <a class="back-link" href="../">← Back to Notes</a>
-        <header class="post-header">
-          <p class="archive-meta">
-            <span data-post-date></span><span data-post-category></span
-            ><span data-post-reading></span>
-          </p>
-          <h1 data-post-title>Loading note…</h1>
-          <div class="tag-list" data-post-tags></div>
-        </header>
-        <div class="post-content" data-post-content><p>Loading the archive note…</p></div>
-        <nav class="post-nav" aria-label="Archive note navigation">
-          <a data-previous-post></a><a data-next-post></a>
+    <header class="site-nav">
+      <div class="wrap">
+        <a class="brand" href="../../" aria-label="Eunha Choi, home"><span class="brand-mark chamfer" aria-hidden="true">EC</span><span class="brand-name">Eunha Choi</span></a>
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="../../projects/">Work</a></li>
+            <li><a href="../../#about">About</a></li>
+            <li><a href="../../#experience">Experience</a></li>
+            <li><a href="../../archive/" aria-current="page">Notes</a></li>
+            <li><a class="btn btn-light" href="../../#contact">Contact</a></li>
+          </ul>
         </nav>
+      </div>
+    </header>
+    <main id="main-content" class="wrap">
+      <article class="post" data-post-page data-post-slug="2ros2-tutorial" data-post-markdown="./index.md">
+        <header class="post-head">
+          <a class="text-link back" href="../"><span aria-hidden="true">←</span> All notes</a>
+          <p class="label" style="margin-top:36px"><span class="accent" data-post-no>Log</span> · <time data-post-date></time></p>
+          <h1 class="display" data-post-title>ROS 2 Foundations: Nodes, Topics, and Robot Tools</h1>
+          <div class="post-meta"><p class="label" data-post-category></p><p class="label" data-post-tags></p><p class="label" data-post-reading></p></div>
+        </header>
+        <div class="prose" data-post-content><p>Loading note…</p></div>
+        <nav class="post-nav" data-post-nav aria-label="Other log entries"></nav>
       </article>
     </main>
-    <footer class="site-footer">
-      <p>© 2026 Eunha Choi</p>
-      <p>A learning note by Eunha Choi</p>
-      <a href="../">Back to Notes</a>
+    <footer class="site-foot">
+      <div class="wrap"><p class="label">© 2026 Eunha Choi</p><p class="label">EC-001 · Notes</p></div>
     </footer>
-    <script type="module" src="../../site.js?v=20261004-light-dark"></script>
   </body>
 </html>
