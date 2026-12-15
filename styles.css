@@ -1658,3 +1658,99 @@ body.lightbox-open {
 @media(max-width:767px) {
   :root[data-theme="dark"] .nav-links { background:#141d30f5; border-color:var(--line); }
 }
+
+
+/* Experience — Research Cards */
+
+.exp-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.exp-card .role {
+  margin-bottom: 4px;
+}
+
+.exp-affiliation {
+  margin: 0;
+  font-size: 0.8rem;
+  opacity: 0.65;
+}
+
+.exp-focus {
+  margin: 22px 0 12px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.exp-contributions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.exp-contributions li {
+  position: relative;
+  padding-left: 15px;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  opacity: 0.85;
+}
+
+.exp-contributions li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 4px;
+  height: 4px;
+  background: #7ca6f5;
+}
+
+.exp-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.exp-tech span {
+  padding: 5px 10px;
+  background: rgba(124, 166, 245, 0.06);
+  border: 1px solid rgba(124, 166, 245, 0.16);
+  color: #9bbaf5;
+  font-family: monospace;
+  font-size: 0.7rem;
+  transition: background 0.2s ease,
+              border-color 0.2s ease;
+}
+
+@media (hover: hover) {
+  .exp-tech span:hover {
+    background: rgba(124, 166, 245, 0.14);
+    border-color: rgba(124, 166, 245, 0.5);
+  }
+}
+
+@media (max-width: 768px) {
+  .exp-focus {
+    font-size: 0.9rem;
+  }
+
+  .exp-contributions li {
+    font-size: 0.85rem;
+  }
+
+  .exp-tech {
+    gap: 5px;
+  }
+}

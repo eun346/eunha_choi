@@ -28,7 +28,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
-    <link rel="stylesheet" href="./assets/v4.css?v=8" />
+    <link rel="stylesheet" href="./assets/v4.css?v=9" />
     <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
     <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" crossorigin />
     <link rel="preload" href="./assets/models/hand-v7.glb?v=2" as="fetch" crossorigin />
@@ -153,20 +153,114 @@
 
       <section class="section" id="experience" aria-labelledby="exp-title">
         <div class="wrap">
-          <div class="section-head"><h2 class="display" id="exp-title"><span class="num"><span aria-hidden="true" data-scramble-num>03</span><span class="visually-hidden">03 </span></span>Experience</h2></div>
+          <div class="section-head">
+            <h2 class="display" id="exp-title">
+              <span class="num">
+                <span aria-hidden="true" data-scramble-num>03</span>
+                <span class="visually-hidden">03 </span>
+              </span>
+              Experience
+            </h2>
+          </div>
+
           <div class="exp">
+
+            <!-- SMM Lab -->
             <article class="exp-card chamfer active">
-              <div class="exp-top"><p class="label"><time datetime="2026-09">2026.09</time> — Now</p><p class="label status-active dot">Active</p></div>
-              <h3 class="display"><a href="https://you.stonybrook.edu/smmlab/" target="_blank" rel="noreferrer">SMM Lab<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+              <div class="exp-top">
+                <p class="label">
+                  <time datetime="2026-09">2026.09</time> — Now
+                </p>
+                <p class="label status-active dot">Active</p>
+              </div>
+
+              <h3 class="display">
+                <a href="https://you.stonybrook.edu/smmlab/"
+                  target="_blank" rel="noreferrer">
+                  SMM Lab
+                  <span class="visually-hidden">
+                    (opens in a new tab)
+                  </span>
+                </a>
+              </h3>
+
               <p class="role">Undergraduate Researcher</p>
-              <p>Haptic devices &amp; VR surgical interaction</p>
+              <p class="exp-affiliation">Stony Brook University</p>
+
+              <h4 class="exp-focus">
+                VR Surgical Simulation &amp; Haptic Interfaces
+              </h4>
+
+              <ul class="exp-contributions">
+                <li>
+                  Implemented real-time hand tracking and
+                  contact-triggered haptic feedback for
+                  virtual surgical simulation.
+                </li>
+                <li>
+                  Integrated SOFA-based deformable tissue
+                  simulation with Unity and wearable
+                  haptic devices.
+                </li>
+              </ul>
+
+              <div class="exp-tech" aria-label="Technologies used">
+                <span>Unity</span>
+                <span>SOFA</span>
+                <span>OpenXR</span>
+                <span>bHaptics</span>
+                <span>Meta Quest</span>
+              </div>
             </article>
+
+            <!-- MEIC Lab -->
             <article class="exp-card chamfer">
-              <div class="exp-top"><p class="label"><time datetime="2025-07">2025.07</time> — <time datetime="2026-08">2026.08</time></p><p class="label">Completed</p></div>
-              <h3 class="display"><a href="https://www.meic-lab.com/" target="_blank" rel="noreferrer">MEIC Lab<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+              <div class="exp-top">
+                <p class="label">
+                  <time datetime="2025-07">2025.07</time> —
+                  <time datetime="2026-08">2026.08</time>
+                </p>
+                <p class="label">Completed</p>
+              </div>
+
+              <h3 class="display">
+                <a href="https://www.meic-lab.com/"
+                  target="_blank" rel="noreferrer">
+                  MEIC Lab
+                  <span class="visually-hidden">
+                    (opens in a new tab)
+                  </span>
+                </a>
+              </h3>
+
               <p class="role">Undergraduate Researcher</p>
-              <p>Mixed reality, LiDAR mapping, robot comms</p>
+              <p class="exp-affiliation">Stony Brook University</p>
+
+              <h4 class="exp-focus">
+                Mixed Reality &amp; Robotic Systems
+              </h4>
+
+              <ul class="exp-contributions">
+                <li>
+                  Developed ROS2–Unity communication systems
+                  for mixed reality and robotic applications.
+                </li>
+                <li>
+                  Conducted UGV-based LiDAR mapping and
+                  geometric change detection research.
+                </li>
+              </ul>
+
+              <div class="exp-tech" aria-label="Technologies used">
+                <span>ROS2</span>
+                <span>Unity</span>
+                <span>HoloLens 2</span>
+                <span>LiDAR</span>
+                <span>SLAM</span>
+                <span>Docker</span>
+              </div>
             </article>
+
           </div>
         </div>
       </section>

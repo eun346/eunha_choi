@@ -2,7 +2,6 @@
 // Shared behaviour for every page. No framework, no build step.
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const canHover = window.matchMedia("(hover: hover) and (pointer: fine)");
 const siteRoot = new URL("../", import.meta.url); // assets/ → repo root
 
 // Work order (also used for "Next" links and the legacy redirect).
@@ -17,90 +16,6 @@ const escapeHtml = (v) =>
     .replace(/'/g, "&#39;");
 const pad3 = (n) => String(n).padStart(3, "0");
 const dotDate = (iso) => (iso ? iso.replaceAll("-", ".") : "[YYYY.MM.DD]");
-
-/* ------------------------------------------------------------------ */
-/* Hero viewport: crosshair + coordinates only while probing            */
-/* ------------------------------------------------------------------ */
-function setupViewport() {
-  const stage = document.querySelector("[data-viewport]");
-  if (!stage) return;
-  const coords = stage.querySelector("[data-vp-coords]");
-  const lineX = stage.querySelector(".vp-cross-x");
-  const lineY = stage.querySelector(".vp-cross-y");
-  const hint = document.querySelector("[data-vp-hint]");
-  const fmt = (n) => (n >= 0 ? "+" : "−") + Math.abs(n).toFixed(2);
-
-  function probe(clientX, clientY) {
-    const r = stage.getBoundingClientRect();
-    const px = Math.min(Math.max(clientX - r.left, 0), r.width);
-    const py = Math.min(Math.max(clientY - r.top, 0), r.height);
-    lineX.style.top = `${py}px`;
-    lineY.style.left = `${px}px`;
-    coords.textContent = `X ${fmt((px / r.width) * 2 - 1)}  Y ${fmt(1 - (py / r.height) * 2)}  Z 0.00`;
-    stage.classList.add("is-probing");
-  }
-  stage.addEventListener("pointermove", (e) => {
-    if (e.pointerType !== "touch") probe(e.clientX, e.clientY);
-  });
-  stage.addEventListener("pointerleave", (e) => {
-    if (e.pointerType !== "touch") stage.classList.remove("is-probing");
-  });
-  // Touch: crosshair only on tap; a second tap on the same spot area hides it.
-  stage.addEventListener("click", (e) => {
-    if (canHover.matches) return;
-    probe(e.clientX, e.clientY);
-  });
-  document.addEventListener("pointerdown", (e) => {
-    if (!stage.contains(e.target)) stage.classList.remove("is-probing");
-  });
-  const applyHint = () => {
-    if (hint) hint.textContent = canHover.matches ? "Hover to probe" : "Tap to probe";
-  };
-  canHover.addEventListener?.("change", applyHint);
-  applyHint();
-
-  // Video: shown only when a file actually loads; otherwise the dark panel stays.
-  const video = stage.querySelector("video");
-  const empty = stage.querySelector(".vp-empty");
-  const toggle = document.querySelector("[data-vp-toggle]");
-  if (!video) return;
-  const sources = [...video.querySelectorAll("source")];
-  let failed = 0;
-  sources.forEach((s) =>
-    s.addEventListener("error", () => {
-      failed += 1;
-      if (failed >= sources.length) video.hidden = true;
-    }),
-  );
-  video.addEventListener("loadeddata", () => {
-    video.hidden = false;
-    if (empty) empty.hidden = true;
-    if (toggle) toggle.hidden = false;
-    applyMotion();
-  });
-  const syncToggle = () => {
-    if (!toggle) return;
-    toggle.textContent = video.paused ? "Play" : "Pause";
-    toggle.setAttribute("aria-label", video.paused ? "Play demo video" : "Pause demo video");
-  };
-  function applyMotion() {
-    if (reduceMotion.matches) {
-      video.removeAttribute("autoplay");
-      video.pause();
-    } else if (!video.hidden) {
-      video.play?.().catch(() => {});
-    }
-    syncToggle();
-  }
-  if (reduceMotion.matches) {
-    video.removeAttribute("autoplay");
-    video.pause();
-  }
-  toggle?.addEventListener("click", () => (video.paused ? video.play().catch(() => {}) : video.pause()));
-  video.addEventListener("play", syncToggle);
-  video.addEventListener("pause", syncToggle);
-  reduceMotion.addEventListener?.("change", applyMotion);
-}
 
 /* ------------------------------------------------------------------ */
 /* Work: field filter tabs                                              */
@@ -164,12 +79,12 @@ function setupLightbox() {
 
 
 /* ------------------------------------------------------------------ */
-/* Hero light: centre the glow + grid mask on the 3D viewport           */
-/* (upper part of the viewport when the hero stacks on small screens)   */
+/* Hero light: centre the glow + grid mask on the 3D scene              */
+/* (upper part of the scene when the hero stacks on small screens)      */
 /* ------------------------------------------------------------------ */
 function setupHeroLight() {
   const hero = document.querySelector(".hero");
-  const vp = hero?.querySelector("[data-hero-scene], [data-viewport]");
+  const vp = hero?.querySelector("[data-hero-scene]");
   if (!hero || !vp) return;
   const stacked = window.matchMedia("(max-width: 64em)");
   const place = () => {
@@ -621,7 +536,6 @@ function redirectLegacyProject() {
 redirectLegacyProject();
 setupImageFallbacks();
 setupMotion();
-setupViewport();
 setupHeroLight();
 setupWorkFilter();
 setupLightbox();

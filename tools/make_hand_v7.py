@@ -4,15 +4,39 @@
 
 Static mesh, no rig: UV seams are welded (so the surface is closed), then Loop-subdivided twice
 (1,072 -> 17,152 triangles). Model space is kept (metres; +Y fingers, -Y wrist, +Z palm, -Z back of
-the hand, -X thumb side); assets/hero-scene.js places it (V7). Extra nodes: index_tip (vertex furthest
+the hand, -X thumb side); assets/hero-scene.js places it (HAND). Extra nodes: index_tip (vertex furthest
 along +Y), wrist (cross-section centre at y = 0) and dot_* landmark points picked on the back of the hand
 (4 knuckles, index PIP/DIP, thumb MCP/IP). The FUZE source pack itself is not part of this repo.
-Credit: 3D hand model by FUZE Technologies Ltd (modified). Needs numpy; tools/glbio.py and pose_hand.py.
+Credit: 3D hand model by FUZE Technologies Ltd (modified). Needs numpy and tools/glbio.py.
 """
 import json, os, struct, sys
 import numpy as np
 from glbio import load
-from pose_hand import loop_subdivide
+
+
+def loop_subdivide(V, F):
+    """One Loop subdivision step of a closed or open triangle mesh (V: n x 3, F: m x 3)."""
+    nV = len(V)
+    e = np.sort(np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]), axis=1)
+    edges, inv, counts = np.unique(e, axis=0, return_inverse=True, return_counts=True)
+    inv = inv.ravel(); nE = len(edges)
+    fe = inv.reshape(3, -1).T
+    opp = np.concatenate([F[:, 2], F[:, 0], F[:, 1]])
+    opp_sum = np.zeros((nE, 3)); np.add.at(opp_sum, inv, V[opp])
+    boundary = counts == 1
+    a, b = edges[:, 0], edges[:, 1]
+    EV = np.where(boundary[:, None], 0.5 * (V[a] + V[b]), 3 / 8 * (V[a] + V[b]) + 1 / 8 * opp_sum)
+    nb_sum = np.zeros((nV, 3)); val = np.zeros(nV)
+    np.add.at(nb_sum, a, V[b]); np.add.at(nb_sum, b, V[a]); np.add.at(val, a, 1); np.add.at(val, b, 1)
+    beta = np.where(val == 3, 3 / 16, 3 / (8 * np.maximum(val, 1)))
+    NV = (1 - val * beta)[:, None] * V + beta[:, None] * nb_sum
+    bv = np.zeros(nV, bool); bv[edges[boundary].ravel()] = True
+    bsum = np.zeros((nV, 3)); np.add.at(bsum, edges[boundary][:, 0], V[edges[boundary][:, 1]]); np.add.at(bsum, edges[boundary][:, 1], V[edges[boundary][:, 0]])
+    NV[bv] = 0.75 * V[bv] + 0.125 * bsum[bv]
+    m01, m12, m20 = fe[:, 0] + nV, fe[:, 1] + nV, fe[:, 2] + nV
+    v0, v1, v2 = F[:, 0], F[:, 1], F[:, 2]
+    NF = np.vstack([np.c_[v0, m01, m20], np.c_[v1, m12, m01], np.c_[v2, m20, m12], np.c_[m01, m12, m20]])
+    return np.vstack([NV, EV]), NF
 
 # landmark targets (model x, y); the vertex furthest toward the back of the hand (-Z) near each is used
 DOTS = {"knuckle_index": (-0.030, 0.117), "knuckle_middle": (-0.004, 0.120), "knuckle_ring": (0.020, 0.114),

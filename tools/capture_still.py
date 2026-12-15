@@ -8,8 +8,7 @@ It is captured without the canvas edge mask; the page applies the same mask to t
 masked still and the masked canvas match pixel for pixel.
 
 Usage (from the repo root; needs `pip install playwright` and `python -m playwright install chromium`):
-  python tools/capture_still.py                 # write assets/hero-v5.jpg from the default hand
-  python tools/capture_still.py --hand b        # still for a pose candidate (?hand=b), written to --out
+  python tools/capture_still.py                 # write assets/hero-v5.jpg
   python tools/capture_still.py --check         # compare still vs first WebGL frame (1440x900, 1920x1080, 1280x720, 390x844; no write)
   python tools/capture_still.py --frames DIR    # reload and save frames at 0.0 / 0.3 / 1.0 s after navigation
 Options: --out PATH, --vendor DIR (serve three.js / fonts from local copies instead of the CDN),
@@ -61,13 +60,13 @@ def router(vendor, block_webgl=False):
     return route
 
 
-def new_page(browser, base, qs, scale, vendor, block_webgl=False, css="", size=(W, H)):
+def new_page(browser, base, scale, vendor, block_webgl=False, css="", size=(W, H)):
     mobile = size[0] < 700
     ctx = browser.new_context(viewport={"width": size[0], "height": size[1]}, device_scale_factor=scale, is_mobile=mobile, has_touch=mobile)
     ctx.add_init_script("try{sessionStorage.setItem('ec-intro','1')}catch(e){}")  # skip the once-per-session intro
     pg = ctx.new_page()
     pg.route("**/*", router(vendor, block_webgl))
-    pg.goto(f"{base}/index.html{qs}")
+    pg.goto(f"{base}/index.html")
     if css: pg.add_style_tag(content=css)
     if not mobile: pg.mouse.move(5, size[1] - 5)  # pointer away from the hero: idle view, no parallax / grid glow / probe
     return pg
@@ -78,25 +77,25 @@ def wait_live(pg):
     pg.wait_for_timeout(1200)  # canvas fade-in (500 ms) done, view settled
 
 
-def capture(browser, base, qs, vendor, out):
-    pg = new_page(browser, base, qs, 2, vendor, css=HIDE_UI + RAW_CANVAS, size=CAPTURE)
+def capture(browser, base, vendor, out):
+    pg = new_page(browser, base, 2, vendor, css=HIDE_UI + RAW_CANVAS, size=CAPTURE)
     wait_live(pg)
     pg.locator("[data-hero-scene]").screenshot(path=out, type="jpeg", quality=90)
     pg.context.close()
     print("wrote", out)
 
 
-def check(browser, base, qs, vendor, scale=1, size=(W, H)):
+def check(browser, base, vendor, scale=1, size=(W, H)):
     import numpy as np
     from PIL import Image
     import io
     clip = None
-    live = new_page(browser, base, qs, scale, vendor, css=HIDE_UI, size=size)
+    live = new_page(browser, base, scale, vendor, css=HIDE_UI, size=size)
     wait_live(live)
     clip = live.locator("[data-hero-scene]").bounding_box()
     a = np.asarray(Image.open(io.BytesIO(live.screenshot(clip=clip))).convert("RGB")).astype(int)
     live.context.close()
-    still = new_page(browser, base, qs, scale, vendor, block_webgl=True, css=HIDE_UI, size=size)
+    still = new_page(browser, base, scale, vendor, block_webgl=True, css=HIDE_UI, size=size)
     still.wait_for_function("document.querySelector('.hero-still').complete")
     still.wait_for_timeout(800)
     b = np.asarray(Image.open(io.BytesIO(still.screenshot(clip=clip))).convert("RGB")).astype(int)
@@ -107,9 +106,9 @@ def check(browser, base, qs, vendor, scale=1, size=(W, H)):
     return a, b, d
 
 
-def frames(browser, base, qs, vendor, outdir, times=(0.0, 0.3, 1.0), save_all=False):
+def frames(browser, base, vendor, outdir, times=(0.0, 0.3, 1.0), save_all=False):
     os.makedirs(outdir, exist_ok=True)
-    pg = new_page(browser, base, qs, 1, vendor)
+    pg = new_page(browser, base, 1, vendor)
     wait_live(pg)
     cdp = pg.context.new_cdp_session(pg)
     shots = []
@@ -143,7 +142,6 @@ def frames(browser, base, qs, vendor, outdir, times=(0.0, 0.3, 1.0), save_all=Fa
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--hand", default="")
     ap.add_argument("--out", default=os.path.join(ROOT, "assets", "hero-v5.jpg"))
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--frames", default="")
@@ -151,14 +149,13 @@ if __name__ == "__main__":
     ap.add_argument("--chrome", default="")
     ap.add_argument("--root", default=ROOT)
     a = ap.parse_args()
-    qs = f"?hand={a.hand}" if a.hand else ""
     srv, base = serve(a.root)
     with sync_playwright() as p:
         args = ["--ignore-gpu-blocklist"]
         browser = p.chromium.launch(executable_path=a.chrome or None, args=args + (["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] if a.vendor else []))
         if a.check:
-            for size, sc in CHECKS: check(browser, base, qs, a.vendor, sc, size)
-        elif a.frames: frames(browser, base, qs, a.vendor, a.frames)
-        else: capture(browser, base, qs, a.vendor, a.out)
+            for size, sc in CHECKS: check(browser, base, a.vendor, sc, size)
+        elif a.frames: frames(browser, base, a.vendor, a.frames)
+        else: capture(browser, base, a.vendor, a.out)
         browser.close()
     srv.shutdown()

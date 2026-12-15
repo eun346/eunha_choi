@@ -1,9 +1,8 @@
 // Hero 3D viewport — a precise "scene view": hologram hand touching a grid cube.
 // Three.js r160 + the official GLTFLoader addon (bloom is a small custom pass).
 //
-// Hand: WebXR Input Profiles "generic-hand" (left), MIT, (c) 2019 Amazon — posed with its
-// 25-joint rig, baked and Loop-subdivided by tools/pose_hand.py (assets/models/hand-v5.glb).
-// Landmark dots sit on the rig's real joints (fingertips excluded).
+// Hand: FUZE Technologies' static left "point1" hand (modified), welded and Loop-subdivided by
+// tools/make_hand_v7.py (assets/models/hand-v7.glb). Landmark dots sit on the GLB's dot_* nodes.
 //
 // Interaction: mouse parallax (±5° yaw, ±3° pitch) + drag to orbit (±35° / ±20°), eases back on
 // pointer leave. No zoom, pan or auto-spin. Click (< 5 px of travel) = press pulse on the cube.
@@ -28,24 +27,14 @@ const narrow = matchMedia("(max-width: 48em)");
 const FRAME_REF_ASPECT = 736 / 607;
 const FRAME_ANCHOR = 0.5;
 const isMobile = () => !finePointer.matches || narrow.matches;
-// Pose candidates for review: ?hand=a|b|c loads assets/models/hand-v6<x>.glb (its base view rides in the GLB).
-// ?hand=v7a|v7b loads assets/models/hand-v7.glb: FUZE Technologies' static left "point1" hand, placed by V7 below.
-// Default hand: v7a. ?hand=v7b (other candidate), ?hand=a|b|c (v6 candidates) and ?hand=v5 (previous hand) stay for comparison.
-const HAND_VARIANT = (() => { try { const v = new URLSearchParams(location.search).get("hand") || ""; return /^([abc]|v7[ab]|v5)$/.test(v) ? v : "v7a"; } catch { return "v7a"; } })();
-const IS_V7 = HAND_VARIANT.startsWith("v7");
-// v7 placement (degrees), applied in camera space at the base view: flip the back of the hand toward the camera
-// (Y 180), turn about the hand's own long axis (handYaw), tip the fingers into the screen (tiltX), then turn
-// in the screen plane so the index points up-right (rollZ). scale: model metres -> scene units; the wrist
-// cross-section (model y = 0) becomes the origin. view: base camera + framing for this hand.
-const V7_WRIST = [-0.0007, 0, 0.0044];
-const V7 = {
-  v7a: { handYaw: -20, tiltX: -15, rollZ: -45, scale: 1.12, cubeScale: 1.3, view: { yaw: 8, pitch: 20, fill: 1.27, shiftX: 0.19, shiftY: 0.2 } }, // chosen: back of the hand wider, hand ~1.35x, cube 1.3x
-  v7b: { handYaw: -55, tiltX: -15, rollZ: -45, scale: 0.83, view: {"yaw": 8, "pitch": 20, "fill": 0.9743, "shiftX": 0.1203, "shiftY": 0.1851} },
-};
-const MODEL_URL = new URL(IS_V7 ? "./models/hand-v7.glb?v=2" : HAND_VARIANT === "v5" ? "./models/hand-v5.glb?v=4" : `./models/hand-v6${HAND_VARIANT}.glb?v=1`, import.meta.url).href;
-// Base view, fitted together with the hand pose to the reference with 2D keypoints at 1440x900 (tools/fit_hand.py).
-const VIEW_DEFAULT = { yaw: 7.4, pitch: 15.52, fill: 0.9234, shiftX: 0.1309, shiftY: 0.1718 }; // = tools/hand-pose.json "view"
-let VIEW = IS_V7 ? { ...VIEW_DEFAULT, ...V7[HAND_VARIANT].view } : VIEW_DEFAULT; // v6: replaced by the GLB's own view (glTF extras)
+// Hand placement (degrees), applied in camera space at the base view: flip the back of the hand toward the
+// camera (Y 180), turn about the hand's own long axis (handYaw), tip the fingers into the screen (tiltX), then
+// turn in the screen plane so the index points up-right (rollZ). scale: model metres -> scene units; the
+// wrist cross-section (model y = 0) becomes the origin. cubeScale: cube size relative to the base 0.019.
+const HAND = { handYaw: -20, tiltX: -15, rollZ: -45, scale: 1.12, cubeScale: 1.3, wrist: [-0.0007, 0, 0.0044] };
+// Base camera (degrees) and framing: fill > 1 lets the wrist run off the lower-left edge.
+const VIEW = { yaw: 8, pitch: 20, fill: 1.27, shiftX: 0.19, shiftY: 0.2 };
+const MODEL_URL = new URL("./models/hand-v7.glb?v=2", import.meta.url).href;
 const COORD_SCALE = 10; // probe read-out: decimetres, origin at the cube centre
 
 // Existing tokens only: --accent #78A9FA, --hw #BBD5FF
@@ -96,7 +85,7 @@ void main(){
   float rim = pow(1.0 - ndv, 2.6) * 0.75;        // ~25% softer rim than the previous version
   float fade = smoothstep(-0.005, 0.045, vAlong); // fades out toward the wrist
   float tip = exp(-pow(length(vLocal - uTip) / 0.007, 2.0)) * uTipGlow;
-  float fres = pow(1.0 - ndv, 4.0) * uRim;       // fresnel edge light (v7): the outline glows in --accent
+  float fres = pow(1.0 - ndv, 4.0) * uRim;       // fresnel edge light: the outline glows in --accent
   vec3 col = uColor * (0.05 + 0.5 * rim + fres) + uHi * tip * 0.7;
   float a = (0.035 + 0.4 * rim + 0.6 * fres) * fade + tip * 0.45;
   gl_FragColor = vec4(col * fade * 0.75, a * 0.42);
@@ -196,8 +185,8 @@ void main(){
   gl_FragColor = vec4(s.rgb + b.rgb, clamp(max(s.a, max(b.r, max(b.g, b.b))), 0.0, 1.0));
 }`;
 
-/* v7: bake the placement into the static mesh and its marker nodes (camera space at the base view). */
-function placeV7(model, cfg) {
+/* Bake the placement into the static mesh and its marker nodes (camera space at the base view). */
+function placeHand(model, cfg) {
   const D = Math.PI / 180, y = VIEW.yaw * D, p = VIEW.pitch * D;
   const z = new THREE.Vector3(Math.sin(y) * Math.cos(p), Math.sin(p), Math.cos(y) * Math.cos(p));
   const x = new THREE.Vector3(0, 1, 0).cross(z).normalize(), yv = z.clone().cross(x);
@@ -206,7 +195,7 @@ function placeV7(model, cfg) {
     .multiply(new THREE.Matrix4().makeRotationX(cfg.tiltX * D))
     .multiply(new THREE.Matrix4().makeRotationY((cfg.handYaw + 180) * D))
     .multiply(new THREE.Matrix4().makeScale(cfg.scale, cfg.scale, cfg.scale))
-    .multiply(new THREE.Matrix4().makeTranslation(-V7_WRIST[0], -V7_WRIST[1], -V7_WRIST[2]));
+    .multiply(new THREE.Matrix4().makeTranslation(-cfg.wrist[0], -cfg.wrist[1], -cfg.wrist[2]));
   model.traverse((o) => {
     if (o.isMesh) { o.geometry.applyMatrix4(M); o.position.set(0, 0, 0); o.quaternion.identity(); o.scale.set(1, 1, 1); }
     else if (o !== model) o.position.applyMatrix4(M);
@@ -230,25 +219,20 @@ function mount(gltf) {
 
   /* Hand (baked pose; wrist at the origin) */
   const model = gltf.scene.getObjectByName("hand");
-  if (model.userData?.view) VIEW = { ...VIEW_DEFAULT, ...model.userData.view };
-  if (IS_V7) placeV7(model, V7[HAND_VARIANT]);
-  // joint names: the rigged hands carry WebXR joints; v7 carries picked surface points (dot_*)
-  const KNUCKLE = IS_V7 ? "dot_knuckle_index" : "joint_index-finger-phalanx-proximal";
-  const INDEX_MID = IS_V7 ? "dot_index_pip" : "joint_index-finger-phalanx-intermediate";
-  if (HAND_VARIANT !== "v7a") host.querySelector(".hero-still")?.remove(); // the still shows the default hand only
+  placeHand(model, HAND);
   const meshSrc = model.getObjectByName("hand_mesh");
   const tipLocal = model.getObjectByName("index_tip").position.clone();
-  const knuckle = model.getObjectByName(KNUCKLE).position.clone();
+  const knuckle = model.getObjectByName("dot_knuckle_index").position.clone();
   const axis = knuckle.clone().normalize();
   const joints = [];
-  model.traverse((o) => { if (o.name.startsWith("joint_") || o.name.startsWith("dot_")) joints.push(o.position.x, o.position.y, o.position.z); });
+  model.traverse((o) => { if (o.name.startsWith("dot_")) joints.push(o.position.x, o.position.y, o.position.z); });
 
   const hand = new THREE.Group();
   scene.add(hand);
   const handGeo = meshSrc.geometry;
   const handMat = new THREE.ShaderMaterial({
     vertexShader: HAND_VERT, fragmentShader: HAND_FRAG, ...premul, side: THREE.DoubleSide,
-    uniforms: { uColor: { value: ACC.clone() }, uHi: { value: HW.clone() }, uTip: { value: tipLocal.clone() }, uTipGlow: { value: 0.7 }, uAxis: { value: axis }, uRim: { value: IS_V7 ? 0.9 : 0 } },
+    uniforms: { uColor: { value: ACC.clone() }, uHi: { value: HW.clone() }, uTip: { value: tipLocal.clone() }, uTipGlow: { value: 0.7 }, uAxis: { value: axis }, uRim: { value: 0.9 } },
   });
   // Depth-only pre-pass: only the front-most hand surface is shaded and wired, so the
   // fill and wireframe do not stack up where the thumb and fingers overlap the palm.
@@ -267,18 +251,18 @@ function mount(gltf) {
   hand.add(wire);
   const dotGeo = new THREE.BufferGeometry();
   dotGeo.setAttribute("position", new THREE.Float32BufferAttribute(joints, 3));
-  const DOT_PX = IS_V7 ? 6 : 2.5, DOT_OPACITY = IS_V7 ? 0.9 : 0.5; // v7: landmark dots visible at 1440x900, like the reference
-  const dotMat = new THREE.ShaderMaterial({ vertexShader: DOT_VERT, fragmentShader: DOT_FRAG, ...premul, depthTest: false, uniforms: { uColor: { value: IS_V7 ? ACC.clone().lerp(HW, 0.6) : ACC.clone() }, uOpacity: { value: DOT_OPACITY }, uSize: { value: DOT_PX }, uAxis: { value: axis } } });
+  const DOT_PX = 6, DOT_OPACITY = 0.9; // landmark dots visible at 1440x900, like the reference
+  const dotMat = new THREE.ShaderMaterial({ vertexShader: DOT_VERT, fragmentShader: DOT_FRAG, ...premul, depthTest: false, uniforms: { uColor: { value: ACC.clone().lerp(HW, 0.6) }, uOpacity: { value: DOT_OPACITY }, uSize: { value: DOT_PX }, uAxis: { value: axis } } });
   const dots = new THREE.Points(dotGeo, dotMat);
   dots.renderOrder = 4;
   hand.add(dots);
 
   /* Cube: square at rest; dents only during a click pulse */
-  const HALF = 0.019 * (IS_V7 ? V7[HAND_VARIANT].cubeScale || 1 : 1); // ~60% of round 2
+  const HALF = 0.019 * HAND.cubeScale;
   const cube = new THREE.Group();
   scene.add(cube);
   const cubeGeo = new THREE.BoxGeometry(HALF * 2, HALF * 2, HALF * 2, 18, 18, 18);
-  const contactLocal = new THREE.Vector3(-HALF, -0.15 * HALF, 0.05 * HALF); // on the cube's -x face, low and centred
+  const contactLocal = new THREE.Vector3(); // centre of the touched face, chosen below
   const cubeMat = new THREE.ShaderMaterial({
     vertexShader: CUBE_VERT, fragmentShader: CUBE_FRAG, ...premul, side: THREE.DoubleSide, extensions: { derivatives: true },
     uniforms: { uHalf: { value: HALF }, uColor: { value: ACC.clone() }, uHi: { value: HW.clone() }, uContact: { value: contactLocal.clone() }, uPulse: { value: -1 }, uTouch: { value: 0.7 } },
@@ -292,12 +276,12 @@ function mount(gltf) {
   // Orientation: three faces visible, like the target (two sides + top)
   // 3/4 view: the touched face looks back along the finger (and a little toward the camera),
   // then a roll about that normal brings the top face into view.
-  const pointDir = tipLocal.clone().sub(model.getObjectByName(INDEX_MID).position).normalize();
+  const pointDir = tipLocal.clone().sub(model.getObjectByName("dot_index_pip").position).normalize();
   const faceN = pointDir.clone().negate().add(new THREE.Vector3(-0.25, 0.1, 0.9).multiplyScalar(0.55)).normalize();
   cube.quaternion.setFromUnitVectors(new THREE.Vector3(-1, 0, 0), faceN);
   cube.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(faceN, -28 * D2R));
-  if (IS_V7) {
-    // v7: touch the centre of the face that looks most toward both the finger and the camera
+  {
+    // Touch the centre of the face that looks most toward both the finger and the camera
     // (the cube's visible left-front face), not a point near an edge.
     const y = VIEW.yaw * D2R, p = VIEW.pitch * D2R;
     const toCam = new THREE.Vector3(Math.sin(y) * Math.cos(p), Math.sin(p), Math.cos(y) * Math.cos(p));
@@ -340,16 +324,15 @@ function mount(gltf) {
   scene.add(floor);
   const floorPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -floorY);
 
-  /* Bloom (desktop only, kept light) */
-  const bloomParam = (() => { try { return new URLSearchParams(location.search).get("bloom"); } catch { return null; } })();
-  const useBloom = IS_V7 && !touch && bloomParam !== "0"; // v7 only, desktop only (off on touch / narrow screens); ?bloom=0 to compare
+  /* Bloom (desktop only: off on touch / narrow screens) */
+  const useBloom = !touch;
   const rtOpts = { type: THREE.HalfFloatType, format: THREE.RGBAFormat, depthBuffer: true };
   let rtScene = null, rtA = null, rtB = null;
   const fsGeo = new THREE.PlaneGeometry(2, 2);
   const fsCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-  const brightMat = new THREE.ShaderMaterial({ vertexShader: FS_VERT, fragmentShader: BRIGHT_FRAG, uniforms: { tDiffuse: { value: null }, uThreshold: { value: IS_V7 ? 0.2 : 0.5 } }, depthTest: false, depthWrite: false });
+  const brightMat = new THREE.ShaderMaterial({ vertexShader: FS_VERT, fragmentShader: BRIGHT_FRAG, uniforms: { tDiffuse: { value: null }, uThreshold: { value: 0.2 } }, depthTest: false, depthWrite: false });
   const blurMat = new THREE.ShaderMaterial({ vertexShader: FS_VERT, fragmentShader: BLUR_FRAG, uniforms: { tDiffuse: { value: null }, uDir: { value: new THREE.Vector2() } }, depthTest: false, depthWrite: false });
-  const composeMat = new THREE.ShaderMaterial({ vertexShader: FS_VERT, fragmentShader: COMPOSE_FRAG, uniforms: { tScene: { value: null }, tBloom: { value: null }, uStrength: { value: IS_V7 ? 0.7 : 0.28 } }, depthTest: false, depthWrite: false, blending: THREE.NoBlending });
+  const composeMat = new THREE.ShaderMaterial({ vertexShader: FS_VERT, fragmentShader: COMPOSE_FRAG, uniforms: { tScene: { value: null }, tBloom: { value: null }, uStrength: { value: 0.7 } }, depthTest: false, depthWrite: false, blending: THREE.NoBlending });
   const fsQuad = new THREE.Mesh(fsGeo, brightMat);
   const fsScene = new THREE.Scene();
   fsScene.add(fsQuad);
@@ -681,16 +664,12 @@ function mount(gltf) {
   window.addEventListener("pagehide", (e) => { if (!e.persisted) teardown(); else stop(); });
   window.addEventListener("pageshow", (e) => { if (e.persisted && !disposed) schedule(); });
 
-  host.__heroScene = { get dpr() { return dpr; }, get live() { return shown && !disposed; }, get view() { return { ...view }; }, get baseView() { return { ...VIEW }; }, layout: () => { // screen-space layout check (CSS px in the scene box)
+  host.__heroScene = { get dpr() { return dpr; }, get live() { return shown && !disposed; }, get view() { return { ...view }; }, layout: () => { // QA hook: screen-space layout in CSS px of the scene box
     const pr = (v) => { const q = v.clone().project(camera); return [Math.round((q.x + 1) * width / 2), Math.round((1 - q.y) * height / 2)]; };
     const P = handGeo.attributes.position, v = new THREE.Vector3(); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
     for (let i = 0; i < P.count; i += 7) { v.fromBufferAttribute(P, i); if (v.dot(axis) < 0.02) continue; const [a, b] = pr(v); x0 = Math.min(x0, a); y0 = Math.min(y0, b); x1 = Math.max(x1, a); y1 = Math.max(y1, b); }
     const corners = []; for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) corners.push(pr(new THREE.Vector3(sx * HALF, sy * HALF, sz * HALF).applyQuaternion(cube.quaternion).add(cube.position)));
     return { size: [width, height], handBox: [x0, y0, x1, y1], wrist: pr(new THREE.Vector3()), tip: pr(tipLocal), contact: pr(contactLocal.clone().applyQuaternion(cube.quaternion).add(cube.position)), faceCentre: pr(contactLocal.clone().applyQuaternion(cube.quaternion).add(cube.position)), cube: corners, contactLocal: contactLocal.toArray().map((c) => +(c / HALF).toFixed(2)) };
-  }, get variant() { return HAND_VARIANT; }, poseCheck: () => { // screen-space check: thumb tip relative to the index base (px, +x right, +y down)
-    const px = (n) => { const v = model.getObjectByName(n).position.clone().project(camera); return [(v.x + 1) * width / 2, (1 - v.y) * height / 2]; };
-    const t = px("joint_thumb-tip"), b = px("joint_index-finger-phalanx-proximal");
-    return { dx: Math.round(t[0] - b[0]), dy: Math.round(t[1] - b[1]) };
   } };
   schedule();
 }
