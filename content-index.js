@@ -3,33 +3,6 @@
 
 export const projects = [
   {
-    "slug": "vr-surgical-haptics",
-    "title": "VR Surgical Simulation with Haptic Feedback",
-    "category": "XR / Haptics / HCI",
-    "description": "I connected tracked hand contact in a VR surgical simulation to vibration on a TactGlove DK2.",
-    "outcome": "An initial prototype with right-hand tracking and Unity mesh overlap-triggered vibration. SOFA tissue deformation remains in testing.",
-    "tags": [
-      "XR",
-      "Haptics",
-      "HCI",
-      "Unity",
-      "SOFA",
-      "OpenXR"
-    ],
-    "accent": "cyan",
-    "image": "./tracked-hand.webp",
-    "preview": "./thumb.webp",
-    "imageAlt": "A tracked right hand interacting with a virtual liver in SofaUnityXR.",
-    "primaryTags": [
-      "Unity",
-      "SOFA",
-      "TactGlove DK2"
-    ],
-    "order": 0,
-    "github": "",
-    "demo": ""
-  },
-  {
     "slug": "1UGV-Lidar-SLAM",
     "title": "UGV LiDAR–Inertial SLAM",
     "category": "Robotics / Mapping Study",

@@ -5,7 +5,7 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const siteRoot = new URL("../", import.meta.url); // assets/ → repo root
 
 // Work order (also used for "Next" links and the legacy redirect).
-const WORK_ORDER = ["vr-surgical-haptics", "1UGV-Lidar-SLAM", "2CourtVision", "4gearbox", "3faceOnOff"];
+const WORK_ORDER = ["1UGV-Lidar-SLAM", "2CourtVision", "4gearbox", "3faceOnOff"];
 
 const escapeHtml = (v) =>
   String(v)
