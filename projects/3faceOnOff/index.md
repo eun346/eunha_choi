@@ -1,8 +1,8 @@
 ---
 title: FaceOnOff
 category: Computer Vision / CSE 327
-description: An experimental webcam application using an existing open-source face detector. I implemented selective face pixelation, recording functionality, and the user interface.
-outcome: Used the prototype to practice a real-time detection-to-interface loop; implementation details and results are still being documented.
+description: A real-time webcam app that pixelates every face in view, except the ones the user clicks to keep visible.
+outcome: A working Python/OpenCV app with multi-cascade face detection, frame-to-frame stabilization, click-to-exempt faces, six pixelation levels and video recording.
 tags: [Computer Vision, Face Detection]
 accent: cyan
 order: 3
@@ -14,33 +14,51 @@ primaryTags: [Python, OpenCV, Haar cascades]
 
 # FaceOnOff
 
-# Overview
+# The problem
 
-FaceOnOff is an experimental webcam application for interactive face pixelation. It detects faces, applies a pixelation effect, and lets the user choose faces that should remain unblurred. The source also includes adjustable pixelation levels and recording of the processed output.
+Most face-blurring tools are all-or-nothing: either every face is hidden or none is. In a live video, though, some people may be happy to appear while others want privacy.
 
-The original portfolio described this as an in-progress face-detection-to-interface experiment. The linked implementation now provides more detail about that interaction; the project's documentation and results remain in progress.
+I wanted a tool where privacy is a choice made in real time. Every detected face is pixelated by default, and the user clicks a face to keep it visible.
 
-# My Contribution
+# Why I chose this approach
 
-I reused an existing open-source face detector. I personally implemented selective face pixelation, recording functionality, and the user interface. The underlying face detection functionality was reused, not developed by me.
+I first looked at the webcam examples from the open-source `face_recognition` library, which is accurate but built for identity recognition. It was too slow for an interface that has to redraw and respond to clicks on every frame.
 
-# Technologies Used
+So I switched to OpenCV's pre-trained Haar cascade detectors. They are less accurate than deep-learning models, but fast enough on a CPU to keep the preview responsive. I then built stabilization and interaction on top to make up for their noisier output.
 
-**Python** and **OpenCV** are directly visible in `blur_face.py`. The implementation uses Haar cascade detection and bounding-box overlap for detection association. It does not implement persistent identity recognition.
+# What I implemented
 
-# Implementation
+I built the application around OpenCV's detectors, all in Python:
 
-1. **Capture a webcam frame.** OpenCV reads the camera stream; detection operates on grayscale frames.
-2. **Detect and stabilize faces.** The source uses multiple Haar cascades, combines overlapping detections, and stabilizes candidate boxes across frames. Detection is performed at configured intervals with cached results between detection passes.
-3. **Apply selective pixelation.** Detected face regions are pixelated unless the user marks them exempt. Clicking a face toggles its exemption; UI controls change pixelation strength.
-4. **Render and record.** The application draws controls on the frame and can write the processed output to a video file. Keyboard shortcuts include `r` for recording, `c` to clear exemptions, and `q` to quit.
+- **Multi-cascade detection.** Three cascades (two frontal and one profile) run together. The profile cascade also runs on a mirrored frame to catch faces turned the other way.
+- **Box merging and filtering.** Overlapping detections are merged by IoU (intersection over union). Boxes with implausible size or aspect ratio are discarded.
+- **Temporal stabilization.** A face must appear in two consecutive updates before it is shown, and is dropped after two misses. This reduces flicker and one-frame false positives.
+- **Selective exemption.** Clicking a face toggles whether it stays visible. Exempt faces are followed by box overlap, so a brief detection miss does not suddenly reveal or blur them.
+- **Pixelation.** Each face region is downscaled and upscaled again, with six strength levels chosen from on-screen controls.
+- **Interface and recording.** All controls are drawn directly on the video frame, with hover highlights (yellow = will be exempted, green = already exempt). Recording saves `.mp4` with an `.avi` fallback. Keyboard shortcuts: `r` record, `c` clear exemptions, `q` quit.
 
-# Limitations
+# Challenges and how I addressed them
 
-The README documents possible false positives, sensitivity to lighting, and the absence of identity-based tracking. Its planned deep-learning detectors, persistent recognition, GPU acceleration, and web version should not be read as implemented features.
+- **Flickering boxes and false positives.** Haar cascades often miss a face for a frame or detect one that is not there. I added the confirm/miss counters and the size and aspect-ratio filters.
+- **Turned heads.** Frontal cascades lose faces in profile. I added the profile cascade and run it on both the original and the mirrored frame, so faces turned either way are covered.
+- **Real-time speed.** Running several detectors on every full frame was too slow. Detection now runs on a half-scale grayscale frame every third frame, with cached results reused in between.
+- **Keeping exemptions stable.** An exempt face that disappeared for one frame could lose its status. Each exempt target now keeps a short "lost" counter before it is released.
 
-# Source and Demonstration
+# Results
 
-The linked source implements the detection-to-interface loop and recording controls. No saved output video or application screenshot is included in this portfolio, and this review did not execute the webcam application or measure its performance.
+The result is a working webcam application. It detects and pixelates multiple faces in real time, lets the user exempt individual faces with a click, switches between six pixelation levels and records the processed video.
 
-[Read the inspected implementation](https://github.com/eun346/faceOnOff/blob/5c880e3a850d71a8dc4ed720f6cab143982d685c/blur_face.py) or [the project README](https://github.com/eun346/faceOnOff/blob/5c880e3a850d71a8dc4ed720f6cab143982d685c/README.md).
+The source code and README are on GitHub.
+
+# Team and tools
+
+- **My work:** the complete application: detection fusion, merging, stabilization, exemptions, pixelation, UI and recording. Individual project.
+- **Reused components:** OpenCV and its pre-trained Haar cascade models. The overall webcam workflow was inspired by the `face_recognition` examples.
+
+# Limitations and future work
+
+- Haar cascades are less accurate than deep-learning detectors and are sensitive to lighting.
+- Faces are followed by bounding-box overlap, not by identity. An exemption follows the best-overlapping box, not a recognized person.
+- I have not measured frame rate or detection accuracy.
+
+Next, I would try a deep-learning face detector (such as RetinaFace or a YOLO face model) and SORT or Kalman-filter tracking, so exemptions follow the person more reliably.

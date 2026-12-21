@@ -1,57 +1,76 @@
 ---
 title: CourtVision
 category: Computer Vision / CSE 327
-description: A collaborative basketball video-analysis project. My main contribution was jersey-number detection and player identification, associating jersey numbers with player IDs to identify scoring players.
-outcome: Built a multi-stage computer vision pipeline for player, ball, referee, and court-region detection, with player tracking and event recognition for analyzing basketball gameplay.
+description: A two-person basketball video-analysis pipeline. I built the jersey-number recognition that identifies which player took each shot.
+outcome: Annotated shot outcomes with jersey numbers and distances, plus a 2D made/missed shot map, across multiple game clips.
 tags: [Computer Vision, OpenCV, YOLO, Object Tracking]
 accent: cyan
 order: 2
 image: ./CSE327_ChoiVyas.png
-github: 
+github:
 demo:
 draft: false
-preview: ./preview.webp
-imageAlt: CourtVision poster showing basketball detection, jersey labels, and a made-or-missed shot map.
+preview: ./thumb.webp
+imageAlt: Basketball game frame annotated with player, referee and ball detection boxes and jersey-number regions.
 primaryTags: [OpenCV, Supervision, OCR, YOLO]
 ---
 
 # CourtVision
 
-# Overview
+# The problem
 
-CourtVision is a basketball video-analysis project developed for CSE 327. Its existing project notes describe YOLO-based detection and object tracking for players, the ball, referees, and court regions, with player IDs associated across frames. The notes also describe jump-shot and layup/dunk events connected to the involved player.
+Reviewing jump shots after a game is harder than it sounds. Broadcast framing is inconsistent, fast movement causes motion blur, and a detector can say *a* player shot the ball without saying *which* player.
 
-The accompanying poster focuses on jump-shot make-or-miss analysis and spatial shot mapping: connecting detected events to jersey numbers, annotated frames, and a two-dimensional court view.
+For our CSE 327 (Computer Vision) project, Vedant P. Vyas and I built CourtVision. It takes short game clips, finds each jump shot, decides whether it was made or missed, and links the shot to the shooter's jersey number. The results are plotted on a 2D court map.
 
-# My Contribution
+# Our approach
 
-This was a collaborative project. My main contribution was jersey-number detection and player identification, including associating jersey numbers with player IDs to identify scoring players. The system workflow described below represents the shared project, not work I completed entirely on my own.
+We did not train a pipeline from scratch. We started from Roboflow's open-source basketball make-or-miss notebook and adapted it. Detection uses a Roboflow-hosted YOLO26 model trained on a basketball dataset (464 annotated images, 12 classes). That let us spend our time on the parts the notebook did not cover well, especially reliable player identification.
 
-# Technologies Used
+The pipeline runs in four stages:
 
-The poster and project notes document **OpenCV**, **Supervision**, **OCR**, and **YOLO-based detection**, with a Roboflow-based detection workflow. These are documented technologies; the implementation repository is not included in the portfolio.
+1. **Detect.** A frame generator feeds the model, which finds players, referees, the ball, jersey-number regions and shot actions.
+2. **Track and identify.** ByteTrack assigns IDs that persist across frames, and EasyOCR reads jersey numbers.
+3. **Track shot events.** A state machine follows each shot from start to made or missed and records the result with the shooter's number.
+4. **Store and visualize.** Results are drawn on the frames and plotted on a custom court map.
 
-# Implementation
+# What I implemented
 
-1. **Process basketball frames.** The documented pipeline identifies relevant objects and shot actions in video clips.
-2. **Associate jersey numbers.** OCR and a confidence-voting approach assign a jersey number to a tracked player; a memory mechanism retains prior assignments across frames.
-3. **Track shot events.** The pipeline follows the beginning and end of a shot and associates the outcome with the player number.
-4. **Visualize the results.** The poster shows annotated video frames and makes/misses plotted on a custom court map. It also describes processing lists of clips and saving annotated output images.
+My part was **jersey-number detection and player identification**:
 
-# Technical Challenges
+- Running OCR on the jersey-number region inside the jump-shot detection.
+- A **confidence-voting** step. It collects number readings across frames and assigns the most consistent one to a tracked player, instead of trusting any single frame.
+- A **memory** of past votes for each tracked ID, so a player keeps their number even when it is unreadable in later frames.
+- Linking the final jersey number to the shot event, so each made or missed shot is tied to the player who took it.
 
-The poster reports detection errors during motion blur and fast shot actions. Low-resolution footage makes small details, including jersey numbers and the ball, difficult to detect.
+# Challenges and how I addressed them
 
-It also reports inconsistent detection when moving to basketball footage outside the original model's domain, motivating further model development. The available poster does not establish that these limitations have been resolved or provide a quantitative comparison of models.
+- **Unreliable single-frame OCR.** Jersey numbers are small, often turned away from the camera and blurred during a shot, so one frame's reading is often wrong. The voting system and per-ID memory solved this by deciding on a number from many frames.
+- **Motion blur and fast actions.** Detection errors were most common during fast player movement and quick shots. This is still an open problem.
+- **Low-resolution footage.** Small details such as jersey numbers and the ball were hard to detect in low-quality video. This is also still open.
+- **New leagues and broadcasts.** The original model did not transfer well to foreign-league footage, which led us to develop a new model. The two models differ in how consistently they detect.
 
-# Results and Demonstration
+# Results
 
-The full poster shows four types of output: an annotated shot outcome, object/action detection boxes, jersey-number regions, and a two-dimensional made/missed-shot map. These are qualitative examples, not a measured accuracy claim.
+We processed clips from Celtics vs. Knicks, Rockets vs. Wolves and France vs. USA (Olympics), each under 10 seconds. The pipeline produced:
 
-![Four result panels: annotated shot outcome, shot and object detection boxes, jersey-number detection, and a 2D made/missed shot map](./fig-results.webp "Results from the CSE 327 poster: annotated shot outcome, shot and object detection, jersey-number detection, and the 2D made/missed shot map.")
+- annotated frames showing the shot outcome and shot distance
+- detection boxes for players, referees, the ball, the rim and shot events
+- jersey-number regions linked to tracked players
+- a 2D court map of made and missed shots
 
-The documented result is a multi-stage pipeline connecting detection, tracking, player association, and event visualization. The poster lists Eunha Choi and Vedant P. Vyas as authors. My contribution focused on jersey-number detection and player identification as described above.
+![Four result panels: annotated shot outcome, shot and object detection boxes, jersey-number detection, and a 2D made/missed shot map](./fig-results.webp "Results: annotated shot outcome, shot and object detection, jersey-number detection, and the 2D made/missed shot map.")
 
-# Future Work
+# Team and tools
 
-The poster proposes broader league and broadcast coverage, richer player shooting profiles, practical coaching/scouting applications, and a continuous shot timeline. These remain future directions rather than completed features.
+- **My work:** jersey-number recognition, confidence voting, ID memory and linking numbers to shot events.
+- **Shared with Vedant P. Vyas:** the overall pipeline, shot-event tracking, court mapping, multi-clip processing and the poster.
+- **Open-source components:** Roboflow's basketball make-or-miss notebook and its YOLO26 detection model, ByteTrack, EasyOCR, Supervision and OpenCV.
+
+# Limitations and future work
+
+- These are qualitative results. We did not measure detection or identification accuracy.
+- Motion blur and low resolution still cause missed or wrong detections.
+- Detection consistency varies between leagues and broadcast styles.
+
+Next, I would measure jersey-identification accuracy on labeled clips and test across more leagues and broadcast styles (high school, NBA, Olympic). The poster also proposes individual player shooting profiles and a quarter-long shot timeline, which are not built yet.

@@ -28,7 +28,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
-    <link rel="stylesheet" href="../../assets/v4.css?v=4" />
+    <link rel="stylesheet" href="../../assets/v4.css?v=10" />
     <script type="module" src="../../assets/v4.js?v=5"></script>
   </head>
   <body>
@@ -51,19 +51,19 @@
       <article aria-labelledby="p-title">
         <header class="detail-head">
           <a class="text-link back" href="../"><span aria-hidden="true">←</span> All work</a>
-          <p class="label" style="margin-top:36px" data-field="vision"><span class="swatch" aria-hidden="true"></span>04 · Vision · CSE 327</p>
+          <p class="label" style="margin-top:36px" data-field="vision"><span class="swatch" aria-hidden="true"></span>05 · Vision · CSE 327</p>
           <h1 class="display" id="p-title">FaceOnOff</h1>
           <p class="sub">Interactive face pixelation</p>
           
-          <dl class="specs" style="--cols:3"><div class="chamfer"><dt class="label">Role</dt><dd>Selective pixelation, recording, UI</dd></div><div class="chamfer"><dt class="label">Team</dt><dd>Individual</dd></div><div class="chamfer"><dt class="label">Tools</dt><dd>Python · OpenCV · Haar cascades</dd></div></dl>
+          <dl class="specs" style="--cols:3"><div class="chamfer"><dt class="label">Role</dt><dd>Detection pipeline, pixelation, UI, recording</dd></div><div class="chamfer"><dt class="label">Team</dt><dd>Individual</dd></div><div class="chamfer"><dt class="label">Tools</dt><dd>Python · OpenCV · Haar cascades</dd></div></dl>
         </header>
 
         
 
         <section class="pas" aria-label="Problem, approach and result">
-          <div><h2 class="label">01 Problem</h2><p>Blur everyone except the people who opted in.</p></div>
-          <div><h2 class="label">02 Approach</h2><p>Haar-cascade detection stabilized across frames; clicking a face exempts it from pixelation.</p></div>
-          <div><h2 class="label">03 Result</h2><p>A working webcam app with adjustable pixelation and recording; documentation still in progress.</p></div>
+          <div><h2 class="label">01 Problem</h2><p>Pixelate every face in a live video, except the people who choose to be seen.</p></div>
+          <div><h2 class="label">02 Approach</h2><p>I fused several fast Haar cascades, stabilized detections across frames, and made faces clickable to exempt them.</p></div>
+          <div><h2 class="label">03 Result</h2><p>A working real-time webcam app with click-to-exempt faces, six pixelation levels and video recording.</p></div>
         </section>
 
         <div class="prose detail-prose" data-writeup="./index.md"><p>Loading the write-up…</p></div>
@@ -71,8 +71,8 @@
 
         <div class="detail-actions"><a class="btn" href="https://github.com/eun346/faceOnOff" target="_blank" rel="noreferrer">Source on GitHub<span class="visually-hidden"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a></div>
 
-        <a class="next-bar chamfer" href="../1UGV-Lidar-SLAM/">
-          <span><span class="label">Next · 01</span><span class="display" style="display:block">UGV LiDAR–Inertial SLAM</span></span>
+        <a class="next-bar chamfer" href="../vr-surgical-haptics/">
+          <span><span class="label">Next · 01</span><span class="display" style="display:block">VR Surgical Simulation with Haptic Feedback</span></span>
           <span class="arrow" aria-hidden="true">→</span>
         </a>
       </article>

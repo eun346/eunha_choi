@@ -28,7 +28,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
-    <link rel="stylesheet" href="../../assets/v4.css?v=4" />
+    <link rel="stylesheet" href="../../assets/v4.css?v=10" />
     <script type="module" src="../../assets/v4.js?v=5"></script>
   </head>
   <body>
@@ -51,19 +51,19 @@
       <article aria-labelledby="p-title">
         <header class="detail-head">
           <a class="text-link back" href="../"><span aria-hidden="true">←</span> All work</a>
-          <p class="label" style="margin-top:36px" data-field="vision"><span class="swatch" aria-hidden="true"></span>02 · Vision · CSE 327</p>
+          <p class="label" style="margin-top:36px" data-field="vision"><span class="swatch" aria-hidden="true"></span>03 · Vision · CSE 327</p>
           <h1 class="display" id="p-title">CourtVision</h1>
           <p class="sub">Basketball video analysis</p>
           
-          <dl class="specs" style="--cols:3"><div class="chamfer"><dt class="label">Role</dt><dd>Jersey-number detection &amp; player ID</dd></div><div class="chamfer"><dt class="label">Team</dt><dd>CSE 327 · 2</dd></div><div class="chamfer"><dt class="label">Tools</dt><dd>OpenCV · Supervision · OCR · YOLO</dd></div></dl>
+          <dl class="specs" style="--cols:3"><div class="chamfer"><dt class="label">Role</dt><dd>Jersey-number detection &amp; player ID</dd></div><div class="chamfer"><dt class="label">Team</dt><dd>CSE 327 · 2</dd></div><div class="chamfer"><dt class="label">Tools</dt><dd>YOLO · ByteTrack · EasyOCR · Supervision · OpenCV</dd></div></dl>
         </header>
 
         <figure class="hero-figure hero-poster"><a class="hero-media" href="./CSE327_ChoiVyas.png" data-lightbox="CourtVision — full resolution" aria-label="Open the full-resolution image"><img src="./poster-hero.webp" alt="CSE 327 poster: Court Vision, a computer vision pipeline for basketball jump-shot make-or-miss analysis and spatial shot mapping." width="954" height="1350" data-hero-img /></a></figure>
 
         <section class="pas" aria-label="Problem, approach and result">
-          <div><h2 class="label">01 Problem</h2><p>Who took the shot — and did it go in?</p></div>
-          <div><h2 class="label">02 Approach</h2><p>OCR with confidence voting ties jersey numbers to tracked player IDs (my part) inside a YOLO-based detection and tracking pipeline.</p></div>
-          <div><h2 class="label">03 Result</h2><p>Annotated shot outcomes and a 2D made/missed shot map — qualitative examples, not a measured accuracy claim.</p></div>
+          <div><h2 class="label">01 Problem</h2><p>Who took the shot, and did it go in?</p></div>
+          <div><h2 class="label">02 Approach</h2><p>We adapted an open-source YOLO and ByteTrack pipeline. My part: OCR with confidence voting and per-ID memory to tie jersey numbers to tracked players.</p></div>
+          <div><h2 class="label">03 Result</h2><p>Annotated shot outcomes linked to jersey numbers, and a 2D made/missed shot map across several game clips.</p></div>
         </section>
 
         <div class="prose detail-prose" data-writeup="./index.md"><p>Loading the write-up…</p></div>
@@ -72,7 +72,7 @@
         <div class="detail-actions"><a class="btn" href="./CSE327_ChoiVyas.png" data-lightbox="CourtVision — poster">View poster <span aria-hidden="true">↗</span></a></div>
 
         <a class="next-bar chamfer" href="../4gearbox/">
-          <span><span class="label">Next · 03</span><span class="display" style="display:block">Gearbox</span></span>
+          <span><span class="label">Next · 04</span><span class="display" style="display:block">Gearbox</span></span>
           <span class="arrow" aria-hidden="true">→</span>
         </a>
       </article>

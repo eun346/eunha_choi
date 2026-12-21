@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>(function(d){try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("motion");window.__ecMotionFallback=setTimeout(function(){d.classList.remove("motion","intro")},3000)}}catch(e){}})(document.documentElement)</script>
+    <title>VR Surgical Simulation with Haptic Feedback — Eunha Choi</title>
+    <meta name="description" content="An undergraduate research prototype connecting right-hand tracking and Unity mesh overlap to TactGlove DK2 vibration at SMM Lab." />
+    <link rel="canonical" href="https://eun346.github.io/eunha_choi/projects/vr-surgical-haptics/" />
+    <meta name="theme-color" content="#0c0e11" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Eunha Choi" />
+    <meta property="og:title" content="VR Surgical Simulation with Haptic Feedback — Eunha Choi" />
+    <meta property="og:description" content="An undergraduate research prototype connecting right-hand tracking and Unity mesh overlap to TactGlove DK2 vibration at SMM Lab." />
+    <meta property="og:url" content="https://eun346.github.io/eunha_choi/projects/vr-surgical-haptics/" />
+    <meta property="og:image" content="https://eun346.github.io/eunha_choi/projects/vr-surgical-haptics/tracked-hand.webp" />
+    
+    
+    
+    
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="VR Surgical Simulation with Haptic Feedback — Eunha Choi" />
+    <meta name="twitter:description" content="An undergraduate research prototype connecting right-hand tracking and Unity mesh overlap to TactGlove DK2 vibration at SMM Lab." />
+    <meta name="twitter:image" content="https://eun346.github.io/eunha_choi/projects/vr-surgical-haptics/tracked-hand.webp" />
+    <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="../../assets/icons/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="../../assets/v4.css?v=11" />
+    <script type="module" src="../../assets/v4.js?v=6"></script>
+    <link rel="stylesheet" href="./project.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-nav">
+      <div class="wrap">
+        <a class="brand" href="../../" aria-label="Eunha Choi, home"><span class="brand-mark chamfer" aria-hidden="true">EC</span><span class="brand-name">Eunha Choi</span></a>
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="../../projects/" aria-current="page">Work</a></li>
+            <li><a href="../../#about">About</a></li>
+            <li><a href="../../#experience">Experience</a></li>
+            <li><a href="../../archive/">Notes</a></li>
+            <li><a class="btn btn-light" href="../../#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main-content" class="wrap"><article aria-labelledby="p-title">
+        <header class="detail-head">
+          <a class="text-link back" href="../"><span aria-hidden="true">←</span> All work</a>
+          <p class="label" style="margin-top:36px" data-field="xr"><span class="swatch" aria-hidden="true"></span>01 · XR / Haptics / HCI</p>
+          <h1 class="display" id="p-title">VR Surgical Simulation<br />with Haptic Feedback</h1>
+          <p class="sub">I connected tracked hand contact in VR to a wearable haptic glove.</p>
+          <dl class="specs" style="--cols:4">
+            <div class="chamfer"><dt class="label">Organization</dt><dd>SMM Lab<br />Stony Brook University</dd></div>
+            <div class="chamfer"><dt class="label">Role</dt><dd>Undergraduate Researcher</dd></div>
+            <div class="chamfer"><dt class="label">Period</dt><dd>September 2026 – Present</dd></div>
+            <div class="chamfer"><dt class="label">Status</dt><dd>Ongoing Research</dd></div>
+          </dl>
+          <p class="smm-tools">Unity · C# · SOFA · SofaUnityXR · OpenXR · Meta Quest 2 · bHaptics TactGlove DK2</p>
+        </header>
+        <figure class="hero-figure hero-image smm-hero">
+          <a class="hero-media" href="./tracked-hand.webp" data-lightbox="Tracked right hand in the LiverInteraction scene" aria-label="Open tracked hand image at full size"><img src="./tracked-hand.webp" alt="A cyan tracked right hand beside the virtual liver in SofaUnityXR." width="1440" height="813" fetchpriority="high" data-hero-img /></a>
+          <figcaption>My right-hand tracking test in InfinyTech3D’s LiverInteraction scene. Image extracted from my November 23 presentation, slide 7.</figcaption>
+        </figure>
+        <section class="pas" aria-label="Problem, Approach, and Result">
+          <div><h2 class="label">01 Problem</h2><p>Seeing a virtual organ does not tell me when my fingers touch it. I wanted to add a tactile cue to a VR surgical simulation.</p></div>
+          <div><h2 class="label">02 Approach</h2><p>I used SofaUnityXR as the simulation environment, implemented right-hand tracking, and connected Unity mesh overlap detection to a TactGlove DK2.</p></div>
+          <div><h2 class="label">03 Result</h2><p>I built an initial prototype with tracked finger movement and contact-triggered vibration. Tissue deformation and SOFA contact mapping are still in testing.</p></div>
+        </section>
+        <div class="prose detail-prose smm-writeup">
+          <section aria-labelledby="overview"><h2 id="overview">Research Overview</h2>
+            <p>At SMM Lab, I am developing the VR simulation side of a wearable haptics research project. I started with hand tracking and vibration feedback as a foundation for studying palpation and grasping. Thermal feedback is a longer-term goal.</p>
+            <p>I reviewed 14 wearable haptics papers, comparing actuation methods, feedback types, wear locations, demonstrations, and experimental results. That review helped me identify relevant approaches before choosing a simulation environment.</p>
+            <p>I selected <a href="https://github.com/InfinyTech3D/SofaUnityXR" target="_blank" rel="noreferrer">open-source SofaUnityXR by InfinyTech3D<span class="visually-hidden"> (opens in a new tab)</span></a> and its Demo-02 LiverInteraction scene. The existing framework connects SOFA simulation with Unity and provides the liver model, demo environment, and simulation tools.</p>
+            <figure><img src="./liver-environment.webp" alt="The existing LiverInteraction scene in Unity, with a liver model, simulation controls and XR rig." width="1388" height="908" loading="lazy" /><figcaption>The starting environment, extracted from my November 9 presentation, slide 4. Original simulation: InfinyTech3D.</figcaption></figure>
+          </section>
+          <section aria-labelledby="contribution"><h2 id="contribution">My Contribution</h2>
+            <ul>
+              <li>I reviewed the 14 papers and selected SofaUnityXR for the initial surgical interaction tests.</li>
+              <li>I set up the environment in Unity and tested it with the XR Device Simulator and Meta Quest 2.</li>
+              <li>I implemented right-hand tracking through Air Link and OpenXR, including testing while wearing the DK2.</li>
+              <li>I integrated the bHaptics SDK and developed contact-triggered vibration using Unity mesh overlap detection.</li>
+              <li>I troubleshot the headset-to-glove connection and moved the DK2 connection directly to the PC over Bluetooth.</li>
+            </ul>
+            <p>I built on the existing SofaUnityXR framework; I did not develop its simulation engine or liver model. My work focuses on the tracking, glove integration, and contact-to-vibration connection.</p>
+          </section>
+          <section aria-labelledby="architecture"><h2 id="architecture">System Architecture</h2>
+            <p>Unity and SOFA run on the PC. Meta Quest 2 provides the VR view and hand tracking through Air Link. The DK2 connects separately to the PC through Bluetooth and bHaptics Player.</p>
+            <figure class="smm-system" aria-labelledby="architecture-caption">
+              <div class="smm-host chamfer"><p class="label">PC · Simulation and haptic control</p><strong>Unity + SofaUnityXR + SOFA</strong><p>Tracked fingers → Unity mesh overlap → C# vibration command → bHaptics SDK / Player</p></div>
+              <div class="smm-branches">
+                <div class="smm-branch"><p class="smm-connection"><span aria-hidden="true">↕</span> Air Link · PC ↔ Quest 2<br /><span>VR view + hand tracking</span></p><div class="smm-device chamfer"><strong>Meta Quest 2</strong><p>OpenXR · Tracked right hand</p></div></div>
+                <div class="smm-branch"><p class="smm-connection"><span aria-hidden="true">↓</span> Bluetooth · PC → DK2<br /><span>Vibration commands</span></p><div class="smm-device chamfer"><strong>TactGlove DK2</strong><p>Wearable vibration feedback</p></div></div>
+              </div>
+              <figcaption id="architecture-caption">Adapted from my November 23 architecture slide (slide 5), with the working vibration path confirmed in my final report. The glove connects to the PC, not to the headset.</figcaption>
+            </figure>
+          </section>
+          <section aria-labelledby="implementation"><h2 id="implementation">Implementation</h2>
+            <h3>Simulation and tracking</h3><p>I configured Unity 6 LTS with URP, SofaUnity, XR Interaction Toolkit, and OpenXR. After testing the example scene with the XR Device Simulator, I ran it on Meta Quest 2 through Air Link and implemented right-hand tracking so the virtual fingers followed my movements.</p>
+            <h3>Contact-triggered vibration</h3><p>I imported the bHaptics SDK, configured the application privately, and added its prefab to the scene. I used Unity C# to issue vibration commands when tracked fingers overlapped the liver mesh. This initial contact signal comes from Unity mesh overlap, not SOFA contact data.</p>
+            <p>I also linked tracked fingers to SOFA collision objects. I am still checking that mapping and whether finger interactions produce the intended tissue deformation.</p>
+          </section>
+          <section aria-labelledby="challenges"><h2 id="challenges">Technical Challenges</h2>
+            <h3>Inconsistent headset-to-glove pairing</h3><p>The glove appeared connected in the headset’s bHaptics app, while the Bluetooth settings showed a different status. I resolved this for the prototype by pairing the DK2 directly with the PC through Bluetooth and bHaptics Player. This connection was more stable in my tests.</p>
+            <h3>Two different contact systems</h3><p>SofaUnityXR uses SOFA’s physics system, so I could not assume that Unity physics events represented SOFA tissue contact. I compared the bHaptics SDK with the Physics Glove SDK and chose direct vibration control for the first prototype. Unity mesh overlap let me test the feedback path while I investigated SOFA contact access.</p>
+          </section>
+          <section aria-labelledby="results"><h2 id="results">Results and Demonstration</h2>
+            <p>I tested the virtual hand following my finger movements while wearing the DK2 and felt vibration when touching the liver. The recording shows the hand movement and apparent contact; vibration itself is not visible.</p>
+            <figure><video controls playsinline preload="none" poster="./tracked-hand.webp" width="1920" height="1080" aria-describedby="dk2-caption"><source src="./4-quest_dk2.mp4" type="video/mp4" /><a href="./4-quest_dk2.mp4">Watch the hand-tracking demonstration</a>.</video><figcaption id="dk2-caption">DK2 test · 15 seconds. The tracked right hand opens and points toward the liver. This is an interaction demonstration, not validation of contact force or deformation.</figcaption></figure>
+            <figure><video controls playsinline preload="none" poster="./liver-environment.webp" width="1920" height="1080" aria-describedby="quest-caption"><source src="./4-quest.mp4" type="video/mp4" /><a href="./4-quest.mp4">Watch the VR environment demonstration</a>.</video><figcaption id="quest-caption">VR environment · 17 seconds. A headset view of the liver and simulation panels. This clip shows the scene running through Air Link; it does not demonstrate glove vibration. Presented without audio.</figcaption></figure>
+            <p>I have not measured end-to-end latency or contact force, and I have not validated tissue deformation. These demonstrations document an initial integration prototype.</p>
+          </section>
+          <section aria-labelledby="future"><h2 id="future">Current Status and Future Work</h2>
+            <p>The initial prototype supports the VR view, right-hand tracking, and Unity overlap-triggered DK2 vibration. Based on my fall progress reports, the remaining work is:</p>
+            <ul><li><strong>In testing:</strong> SOFA collision mapping and tissue deformation during finger interaction.</li><li><strong>Next:</strong> access SOFA contact data and use it to adjust vibration intensity for palpation.</li><li><strong>Future work:</strong> thumb-and-index grasping and coordinated feedback to individual fingers.</li><li><strong>Future work:</strong> integrate thermal feedback into the simulation.</li></ul>
+          </section>
+        </div>
+        <a class="next-bar chamfer" href="../1UGV-Lidar-SLAM/"><span><span class="label">Next · 02</span><span class="display" style="display:block">UGV LiDAR–Inertial SLAM</span></span><span class="arrow" aria-hidden="true">→</span></a>
+      </article></main>
+    <footer class="site-foot"><div class="wrap"><p class="label">© 2026 Eunha Choi</p><p class="label">EC · SMM</p></div></footer>
+  </body>
+</html>

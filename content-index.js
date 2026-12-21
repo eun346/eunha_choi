@@ -3,11 +3,38 @@
 
 export const projects = [
   {
+    "slug": "vr-surgical-haptics",
+    "title": "VR Surgical Simulation with Haptic Feedback",
+    "category": "XR / Haptics / HCI",
+    "description": "I connected tracked hand contact in a VR surgical simulation to vibration on a TactGlove DK2.",
+    "outcome": "An initial prototype with right-hand tracking and Unity mesh overlap-triggered vibration. SOFA tissue deformation remains in testing.",
+    "tags": [
+      "XR",
+      "Haptics",
+      "HCI",
+      "Unity",
+      "SOFA",
+      "OpenXR"
+    ],
+    "accent": "cyan",
+    "image": "./tracked-hand.webp",
+    "preview": "./thumb.webp",
+    "imageAlt": "A tracked right hand interacting with a virtual liver in SofaUnityXR.",
+    "primaryTags": [
+      "Unity",
+      "SOFA",
+      "TactGlove DK2"
+    ],
+    "order": 0,
+    "github": "",
+    "demo": ""
+  },
+  {
     "slug": "1UGV-Lidar-SLAM",
     "title": "UGV LiDAR–Inertial SLAM",
     "category": "Robotics / Mapping Study",
-    "description": "An independently conducted UGV mapping study using repeated LiDAR–inertial maps to examine structural changes, from scan collection and map preparation through alignment and change visualization.",
-    "outcome": "Created a technical poster documenting the sensing and map-comparison workflow for structural change detection.",
+    "description": "I mapped the same indoor space at different times with a LiDAR-equipped ground robot, aligned the maps and highlighted what had changed.",
+    "outcome": "A first-author poster at PHM Korea 2026 showing aligned multi-temporal point clouds with geometric changes highlighted in red.",
     "tags": [
       "UGV",
       "LiDAR",
@@ -17,8 +44,8 @@ export const projects = [
     ],
     "accent": "cyan",
     "image": "./PHM_POSTER_EUNHA CHOI.png",
-    "preview": "./preview.webp",
-    "imageAlt": "Technical poster showing repeated UGV point-cloud maps and highlighted structural differences.",
+    "preview": "./thumb.webp",
+    "imageAlt": "Aligned point-cloud maps of an indoor structure in blue and gray, with detected geometric changes highlighted in red.",
     "primaryTags": [
       "LiDAR",
       "R3LIVE",
@@ -32,8 +59,8 @@ export const projects = [
     "slug": "2CourtVision",
     "title": "CourtVision",
     "category": "Computer Vision / CSE 327",
-    "description": "A collaborative basketball video-analysis project. My main contribution was jersey-number detection and player identification, associating jersey numbers with player IDs to identify scoring players.",
-    "outcome": "Built a multi-stage computer vision pipeline for player, ball, referee, and court-region detection, with player tracking and event recognition for analyzing basketball gameplay.",
+    "description": "A two-person basketball video-analysis pipeline. I built the jersey-number recognition that identifies which player took each shot.",
+    "outcome": "Annotated shot outcomes with jersey numbers and distances, plus a 2D made/missed shot map, across multiple game clips.",
     "tags": [
       "Computer Vision",
       "OpenCV",
@@ -42,8 +69,8 @@ export const projects = [
     ],
     "accent": "cyan",
     "image": "./CSE327_ChoiVyas.png",
-    "preview": "./preview.webp",
-    "imageAlt": "CourtVision poster showing basketball detection, jersey labels, and a made-or-missed shot map.",
+    "preview": "./thumb.webp",
+    "imageAlt": "Basketball game frame annotated with player, referee and ball detection boxes and jersey-number regions.",
     "primaryTags": [
       "OpenCV",
       "Supervision",
@@ -58,8 +85,8 @@ export const projects = [
     "slug": "3faceOnOff",
     "title": "FaceOnOff",
     "category": "Computer Vision / CSE 327",
-    "description": "An experimental webcam application using an existing open-source face detector. I implemented selective face pixelation, recording functionality, and the user interface.",
-    "outcome": "Used the prototype to practice a real-time detection-to-interface loop; implementation details and results are still being documented.",
+    "description": "A real-time webcam app that pixelates every face in view, except the ones the user clicks to keep visible.",
+    "outcome": "A working Python/OpenCV app with multi-cascade face detection, frame-to-frame stabilization, click-to-exempt faces, six pixelation levels and video recording.",
     "tags": [
       "Computer Vision",
       "Face Detection"
@@ -81,8 +108,8 @@ export const projects = [
     "slug": "4gearbox",
     "title": "Gearbox Design and Motion Study",
     "category": "Mechanical Engineering / MEC 203",
-    "description": "Designed and assembled a multi-component gearbox in Autodesk Fusion 360, including individual part modeling, component alignment, and motion visualization.",
-    "outcome": "Completed a 3D gearbox assembly, technical assembly drawing, and motion study.",
+    "description": "I modeled, assembled and animated a multi-stage spur-gear gearbox in Autodesk Fusion 360, and documented it in a technical assembly drawing.",
+    "outcome": "A complete Fusion 360 gearbox assembly, an assembly drawing with views and a parts list, and a motion study of the gear train.",
     "tags": [
       "Mechanical Engineering",
       "CAD",
@@ -92,8 +119,8 @@ export const projects = [
     ],
     "accent": "cyan",
     "image": "./gearbox.png",
-    "preview": "./gearbox-preview.webp",
-    "imageAlt": "Autodesk Fusion 360 model showing an assembled gearbox with spur gears, shafts, bearings, and housing.",
+    "preview": "./thumb.webp",
+    "imageAlt": "Isometric Fusion 360 view of the assembled gearbox showing spur gears, shafts and bearings inside the housing.",
     "primaryTags": [
       "Fusion 360",
       "CAD",

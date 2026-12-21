@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script>(function(d){try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("motion");window.__ecMotionFallback=setTimeout(function(){d.classList.remove("motion","intro")},3000)}}catch(e){}})(document.documentElement)</script>
     <title>Work — Eunha Choi</title>
-    <meta name="description" content="Projects by Eunha Choi across robotics, computer vision and mechanical design: UGV LiDAR–Inertial SLAM, CourtVision, a Fusion 360 gearbox and FaceOnOff." />
+    <meta name="description" content="Projects by Eunha Choi across XR, haptics, robotics, computer vision and mechanical design: VR Surgical Simulation with Haptic Feedback, UGV LiDAR–Inertial SLAM, CourtVision, a Fusion 360 gearbox and FaceOnOff." />
     <link rel="canonical" href="https://eun346.github.io/eunha_choi/projects/" />
     <meta name="theme-color" content="#0c0e11" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Eunha Choi" />
     <meta property="og:title" content="Work — Eunha Choi" />
-    <meta property="og:description" content="Projects by Eunha Choi across robotics, computer vision and mechanical design: UGV LiDAR–Inertial SLAM, CourtVision, a Fusion 360 gearbox and FaceOnOff." />
+    <meta property="og:description" content="Projects by Eunha Choi across XR, haptics, robotics, computer vision and mechanical design: VR Surgical Simulation with Haptic Feedback, UGV LiDAR–Inertial SLAM, CourtVision, a Fusion 360 gearbox and FaceOnOff." />
     <meta property="og:url" content="https://eun346.github.io/eunha_choi/projects/" />
     <meta property="og:image" content="https://eun346.github.io/eunha_choi/assets/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -20,7 +20,7 @@
     <meta property="og:image:alt" content="Eunha Choi — Mechanical Engineering × Computer Science: a wireframe hand touching a cube." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Work — Eunha Choi" />
-    <meta name="twitter:description" content="Projects by Eunha Choi across robotics, computer vision and mechanical design: UGV LiDAR–Inertial SLAM, CourtVision, a Fusion 360 gearbox and FaceOnOff." />
+    <meta name="twitter:description" content="Projects by Eunha Choi across XR, haptics, robotics, computer vision and mechanical design: VR Surgical Simulation with Haptic Feedback, UGV LiDAR–Inertial SLAM, CourtVision, a Fusion 360 gearbox and FaceOnOff." />
     <meta name="twitter:image" content="https://eun346.github.io/eunha_choi/assets/og-image.jpg" />
     <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="../assets/icons/favicon.ico" sizes="any" />
@@ -28,8 +28,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
-    <link rel="stylesheet" href="../assets/v4.css?v=4" />
-    <script type="module" src="../assets/v4.js?v=5"></script>
+    <link rel="stylesheet" href="../assets/v4.css?v=11" />
+    <script type="module" src="../assets/v4.js?v=6"></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -50,22 +50,27 @@
     <main id="main-content" class="wrap">
       <div class="page-head">
         <div>
-          <p class="label dot" data-work-status aria-live="polite">4 projects</p>
+          <p class="label dot" data-work-status aria-live="polite">5 projects</p>
           <h1 class="display">Work</h1>
         </div>
         <div class="tabs" role="group" aria-label="Filter projects by field">
           <button class="chip" type="button" data-field-filter="" aria-pressed="true">All</button>
+          <button class="chip f-xr" type="button" data-field-filter="xr" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>XR / Haptics</button>
           <button class="chip f-robotics" type="button" data-field-filter="robotics" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>Robotics</button>
           <button class="chip f-mechanical" type="button" data-field-filter="mechanical" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>Mechanical</button>
           <button class="chip f-vision" type="button" data-field-filter="vision" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>Vision</button>
         </div>
       </div>
       <div class="work-grid">
+          <a class="pcard chamfer" href="../projects/vr-surgical-haptics/" data-field="xr">
+            <div class="pmedia" data-n="01"><img src="../projects/vr-surgical-haptics/thumb.webp" alt="Tracked right hand touching the virtual liver in SofaUnityXR" loading="lazy" decoding="async" width="1000" height="625" data-thumb /></div>
+            <div class="pbody"><div><p class="label"><span class="swatch" aria-hidden="true"></span>01 · XR / Haptics · SMM Lab</p><h2 class="display">VR Surgical Simulation with Haptic Feedback</h2><p class="sub">Hand tracking &amp; wearable haptics</p></div></div>
+          </a>
           <a class="pcard chamfer" href="../projects/1UGV-Lidar-SLAM/" data-field="robotics">
-              <div class="pmedia" data-n="01"><img src="../projects/1UGV-Lidar-SLAM/preview.webp" alt="" loading="lazy" width="800" height="500" data-thumb /></div>
+              <div class="pmedia" data-n="02"><img src="../projects/1UGV-Lidar-SLAM/thumb.webp" alt="Aligned point-cloud maps of an indoor structure in blue and gray, with detected changes in red" decoding="async" loading="lazy" width="800" height="500" data-thumb /></div>
               <div class="pbody">
                 <div>
-                  <p class="label"><span class="swatch" aria-hidden="true"></span>01 · Robotics · MEIC Lab</p>
+                  <p class="label"><span class="swatch" aria-hidden="true"></span>02 · Robotics · MEIC Lab</p>
                   <h2 class="display">UGV LiDAR–Inertial SLAM</h2>
                   <p class="sub">LiDAR mapping on a ground robot</p>
                 </div>
@@ -73,10 +78,10 @@
               </div>
             </a>
           <a class="pcard chamfer" href="../projects/2CourtVision/" data-field="vision">
-              <div class="pmedia" data-n="02"><img src="../projects/2CourtVision/preview.webp" alt="" loading="lazy" width="800" height="500" data-thumb /></div>
+              <div class="pmedia" data-n="03"><img src="../projects/2CourtVision/thumb.webp?v=2" alt="Basketball game frame annotated with player and referee detection boxes and jersey-number regions" decoding="async" loading="lazy" width="800" height="500" data-thumb /></div>
               <div class="pbody">
                 <div>
-                  <p class="label"><span class="swatch" aria-hidden="true"></span>02 · Vision</p>
+                  <p class="label"><span class="swatch" aria-hidden="true"></span>03 · Vision</p>
                   <h2 class="display">CourtVision</h2>
                   <p class="sub">Basketball video analysis</p>
                 </div>
@@ -84,10 +89,10 @@
               </div>
             </a>
           <a class="pcard chamfer" href="../projects/4gearbox/" data-field="mechanical">
-              <div class="pmedia" data-n="03"><img src="../projects/4gearbox/gearbox-preview.webp" alt="" loading="lazy" width="800" height="500" data-thumb /></div>
+              <div class="pmedia" data-n="04"><img src="../projects/4gearbox/thumb.webp" alt="Isometric Fusion 360 view of the gearbox assembly with spur gears, shafts and bearings" decoding="async" loading="lazy" width="800" height="500" data-thumb /></div>
               <div class="pbody">
                 <div>
-                  <p class="label"><span class="swatch" aria-hidden="true"></span>03 · Mechanical · MEC 203</p>
+                  <p class="label"><span class="swatch" aria-hidden="true"></span>04 · Mechanical · MEC 203</p>
                   <h2 class="display">Gearbox</h2>
                   <p class="sub">Gear train design &amp; CAD</p>
                 </div>
@@ -95,10 +100,10 @@
               </div>
             </a>
           <a class="pcard chamfer" href="../projects/3faceOnOff/" data-field="vision">
-              <div class="pmedia no-thumb" data-n="04"><span class="pmedia-alt" aria-hidden="true"><span class="pmedia-num">04</span></span></div>
+              <div class="pmedia no-thumb" data-n="05"><span class="pmedia-alt" aria-hidden="true"><span class="pmedia-num">05</span></span></div>
               <div class="pbody">
                 <div>
-                  <p class="label"><span class="swatch" aria-hidden="true"></span>04 · Vision</p>
+                  <p class="label"><span class="swatch" aria-hidden="true"></span>05 · Vision</p>
                   <h2 class="display">FaceOnOff</h2>
                   <p class="sub">Interactive face pixelation</p>
                 </div>
