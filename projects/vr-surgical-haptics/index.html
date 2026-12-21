@@ -64,7 +64,7 @@
         </header>
         <figure class="hero-figure hero-image smm-hero">
           <a class="hero-media" href="./tracked-hand.webp" data-lightbox="Tracked right hand in the LiverInteraction scene" aria-label="Open tracked hand image at full size"><img src="./tracked-hand.webp" alt="A cyan tracked right hand beside the virtual liver in SofaUnityXR." width="1440" height="813" fetchpriority="high" data-hero-img /></a>
-          <figcaption>My right-hand tracking test in InfinyTech3D’s LiverInteraction scene. Image extracted from my November 23 presentation, slide 7.</figcaption>
+          <figcaption>My right-hand tracking test in InfinyTech3D’s LiverInteraction scene.</figcaption>
         </figure>
         <section class="pas" aria-label="Problem, Approach, and Result">
           <div><h2 class="label">01 Problem</h2><p>Seeing a virtual organ does not tell me when my fingers touch it. I wanted to add a tactile cue to a VR surgical simulation.</p></div>
@@ -73,7 +73,7 @@
         </section>
         <div class="prose detail-prose smm-writeup">
           <section aria-labelledby="overview"><h2 id="overview">Research Overview</h2>
-            <p>At SMM Lab, I am developing the VR simulation side of a wearable haptics research project. I started with hand tracking and vibration feedback as a foundation for studying palpation and grasping. Thermal feedback is a longer-term goal.</p>
+            <p>At SMM Lab, I am developing the VR simulation side of a wearable haptics research project. I started with hand tracking and vibration feedback as a foundation for studying palpation and grasping.</p>
             <p>I reviewed 14 wearable haptics papers, comparing actuation methods, feedback types, wear locations, demonstrations, and experimental results. That review helped me identify relevant approaches before choosing a simulation environment.</p>
             <p>I selected <a href="https://github.com/InfinyTech3D/SofaUnityXR" target="_blank" rel="noreferrer">open-source SofaUnityXR by InfinyTech3D<span class="visually-hidden"> (opens in a new tab)</span></a> and its Demo-02 LiverInteraction scene. The existing framework connects SOFA simulation with Unity and provides the liver model, demo environment, and simulation tools.</p>
             <figure><img src="./liver-environment.png" alt="The existing LiverInteraction scene in Unity, with a liver model, simulation controls and XR rig." width="1388" height="908" loading="lazy" /><figcaption>The starting environment from the original simulation: InfinyTech3D.</figcaption></figure>
@@ -100,7 +100,7 @@
           </section>
           <section aria-labelledby="implementation"><h2 id="implementation">Implementation</h2>
             <h3>Simulation and tracking</h3><p>I configured Unity 6 LTS with URP, SofaUnity, XR Interaction Toolkit, and OpenXR. After testing the example scene with the XR Device Simulator, I ran it on Meta Quest 2 through Air Link and implemented right-hand tracking so the virtual fingers followed my movements.</p>
-            <h3>Contact-triggered vibration</h3><p>I imported the bHaptics SDK, configured the application privately, and added its prefab to the scene. I used Unity C# to issue vibration commands when tracked fingers overlapped the liver mesh. This initial contact signal comes from Unity mesh overlap, not SOFA contact data.</p>
+            <h3>Contact-triggered vibration</h3><p>I imported the bHaptics SDK, configured the application, and added its prefab to the scene. I used Unity C# to issue vibration commands when tracked fingers overlapped the liver mesh. This initial contact signal comes from Unity mesh overlap, not SOFA contact data.</p>
             <p>I also linked tracked fingers to SOFA collision objects. I am still checking that mapping and whether finger interactions produce the intended tissue deformation.</p>
           </section>
           <section aria-labelledby="challenges"><h2 id="challenges">Technical Challenges</h2>
@@ -113,10 +113,6 @@
             <figure><video controls playsinline preload="none" poster="./liver-environment.webp" width="1920" height="1080" aria-describedby="quest-caption"><source src="./4-quest.mp4" type="video/mp4" /><a href="./4-quest.mp4">Watch the VR environment demonstration</a>.</video><figcaption id="quest-caption">VR environment · 17 seconds. A headset view of the liver and simulation panels. This clip shows the scene running through Air Link; it does not demonstrate glove vibration. Presented without audio.</figcaption></figure>
             <p>I have not measured end-to-end latency or contact force, and I have not validated tissue deformation. These demonstrations document an initial integration prototype.</p>
           </section>
-          <!-- <section aria-labelledby="future"><h2 id="future">Current Status and Future Work</h2>
-            <p>The initial prototype supports the VR view, right-hand tracking, and Unity overlap-triggered DK2 vibration. Based on my fall progress reports, the remaining work is:</p>
-            <ul><li><strong>In testing:</strong> SOFA collision mapping and tissue deformation during finger interaction.</li><li><strong>Next:</strong> access SOFA contact data and use it to adjust vibration intensity for palpation.</li><li><strong>Future work:</strong> thumb-and-index grasping and coordinated feedback to individual fingers.</li><li><strong>Future work:</strong> integrate thermal feedback into the simulation.</li></ul>
-          </section> -->
         </div>
         <a class="next-bar chamfer" href="../1UGV-Lidar-SLAM/"><span><span class="label">Next · 02</span><span class="display" style="display:block">UGV LiDAR–Inertial SLAM</span></span><span class="arrow" aria-hidden="true">→</span></a>
       </article></main>
