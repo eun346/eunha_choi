@@ -76,7 +76,7 @@
             <p>At SMM Lab, I am developing the VR simulation side of a wearable haptics research project. I started with hand tracking and vibration feedback as a foundation for studying palpation and grasping. Thermal feedback is a longer-term goal.</p>
             <p>I reviewed 14 wearable haptics papers, comparing actuation methods, feedback types, wear locations, demonstrations, and experimental results. That review helped me identify relevant approaches before choosing a simulation environment.</p>
             <p>I selected <a href="https://github.com/InfinyTech3D/SofaUnityXR" target="_blank" rel="noreferrer">open-source SofaUnityXR by InfinyTech3D<span class="visually-hidden"> (opens in a new tab)</span></a> and its Demo-02 LiverInteraction scene. The existing framework connects SOFA simulation with Unity and provides the liver model, demo environment, and simulation tools.</p>
-            <figure><img src="./liver-environment.webp" alt="The existing LiverInteraction scene in Unity, with a liver model, simulation controls and XR rig." width="1388" height="908" loading="lazy" /><figcaption>The starting environment, extracted from my November 9 presentation, slide 4. Original simulation: InfinyTech3D.</figcaption></figure>
+            <figure><img src="./liver-environment.png" alt="The existing LiverInteraction scene in Unity, with a liver model, simulation controls and XR rig." width="1388" height="908" loading="lazy" /><figcaption>The starting environment from the original simulation: InfinyTech3D.</figcaption></figure>
           </section>
           <section aria-labelledby="contribution"><h2 id="contribution">My Contribution</h2>
             <ul>
@@ -96,7 +96,6 @@
                 <div class="smm-branch"><p class="smm-connection"><span aria-hidden="true">↕</span> Air Link · PC ↔ Quest 2<br /><span>VR view + hand tracking</span></p><div class="smm-device chamfer"><strong>Meta Quest 2</strong><p>OpenXR · Tracked right hand</p></div></div>
                 <div class="smm-branch"><p class="smm-connection"><span aria-hidden="true">↓</span> Bluetooth · PC → DK2<br /><span>Vibration commands</span></p><div class="smm-device chamfer"><strong>TactGlove DK2</strong><p>Wearable vibration feedback</p></div></div>
               </div>
-              <figcaption id="architecture-caption">Adapted from my November 23 architecture slide (slide 5), with the working vibration path confirmed in my final report. The glove connects to the PC, not to the headset.</figcaption>
             </figure>
           </section>
           <section aria-labelledby="implementation"><h2 id="implementation">Implementation</h2>
@@ -114,10 +113,10 @@
             <figure><video controls playsinline preload="none" poster="./liver-environment.webp" width="1920" height="1080" aria-describedby="quest-caption"><source src="./4-quest.mp4" type="video/mp4" /><a href="./4-quest.mp4">Watch the VR environment demonstration</a>.</video><figcaption id="quest-caption">VR environment · 17 seconds. A headset view of the liver and simulation panels. This clip shows the scene running through Air Link; it does not demonstrate glove vibration. Presented without audio.</figcaption></figure>
             <p>I have not measured end-to-end latency or contact force, and I have not validated tissue deformation. These demonstrations document an initial integration prototype.</p>
           </section>
-          <section aria-labelledby="future"><h2 id="future">Current Status and Future Work</h2>
+          <!-- <section aria-labelledby="future"><h2 id="future">Current Status and Future Work</h2>
             <p>The initial prototype supports the VR view, right-hand tracking, and Unity overlap-triggered DK2 vibration. Based on my fall progress reports, the remaining work is:</p>
             <ul><li><strong>In testing:</strong> SOFA collision mapping and tissue deformation during finger interaction.</li><li><strong>Next:</strong> access SOFA contact data and use it to adjust vibration intensity for palpation.</li><li><strong>Future work:</strong> thumb-and-index grasping and coordinated feedback to individual fingers.</li><li><strong>Future work:</strong> integrate thermal feedback into the simulation.</li></ul>
-          </section>
+          </section> -->
         </div>
         <a class="next-bar chamfer" href="../1UGV-Lidar-SLAM/"><span><span class="label">Next · 02</span><span class="display" style="display:block">UGV LiDAR–Inertial SLAM</span></span><span class="arrow" aria-hidden="true">→</span></a>
       </article></main>

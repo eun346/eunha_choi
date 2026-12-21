@@ -395,7 +395,8 @@ function mount(gltf) {
   /* Cursor probe (desktop only): dashed crosshair, ring and a world-coordinate read-out.
      The read-out is the cursor ray's hit on the hand or the cube; elsewhere, its hit on the
      plane z = cube z. Origin at the cube centre, in decimetres (COORD_SCALE). */
-  const probe = touch ? null : (() => {
+  // The home redesign draws its own crosshair over the scene (home.js); data-no-probe turns this one off.
+  const probe = touch || host.hasAttribute("data-no-probe") ? null : (() => {
     const wrap = document.createElement("div");
     wrap.className = "hero-probe"; wrap.setAttribute("aria-hidden", "true");
     wrap.innerHTML = '<div class="hero-probe-h"></div><div class="hero-probe-v"></div><div class="hero-probe-ring"></div>';
